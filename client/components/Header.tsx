@@ -1,0 +1,35 @@
+import { Link, useLocation } from "react-router-dom";
+
+export function Header() {
+  const location = useLocation();
+
+  const navItems = [
+    { path: "/archive", label: "Archive" },
+    { path: "/categorize", label: "Categorize" },
+    { path: "/studio", label: "Studio" },
+    { path: "/audio", label: "Audio" },
+  ];
+
+  const isActive = (path: string) => location.pathname === path;
+
+  return (
+    <header className="bg-primary-dark px-20 py-8 flex flex-col justify-center gap-2.5">
+      <h1 className="text-highlight-text text-4xl font-bold">Audio Walk Creator</h1>
+      <nav className="flex items-start gap-4">
+        {navItems.map((item) => (
+          <Link
+            key={item.path}
+            to={item.path}
+            className={`px-2 py-2 rounded-md font-bold text-base ${
+              isActive(item.path)
+                ? "bg-white text-primary-dark"
+                : "text-white hover:bg-white/10"
+            }`}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
