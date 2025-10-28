@@ -95,12 +95,13 @@ export default function Archive() {
         </div>
 
         <div
-          className={`border-4 border-dashed rounded-2xl px-8 md:px-96 py-16 flex flex-col items-center gap-10 transition-colors ${
+          className={`border-4 border-dashed rounded-2xl px-8 md:px-96 py-16 flex flex-col items-center gap-10 transition-colors cursor-pointer ${
             isDragging ? "border-secondary-dark bg-secondary-dark/5" : "border-secondary-dark"
           }`}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
+          onClick={() => document.getElementById('file-input')?.click()}
         >
           <svg
             className="w-24 h-24"
@@ -121,12 +122,56 @@ export default function Archive() {
             </defs>
           </svg>
           <p className="text-2xl text-center max-w-md">Upload PDF and image files here</p>
+          <input
+            id="file-input"
+            type="file"
+            multiple
+            accept=".pdf,.png,.jpg,.jpeg"
+            onChange={handleFileInput}
+            className="hidden"
+          />
         </div>
+
+        {files.length > 0 && (
+          <div className="flex flex-col gap-4">
+            <h3 className="text-2xl font-bold">Uploaded Files ({files.length})</h3>
+            <div className="space-y-3">
+              {files.map((file) => (
+                <div
+                  key={file.id}
+                  className="flex items-center justify-between p-4 border border-border rounded-lg bg-gray-50"
+                >
+                  <div className="flex-1">
+                    <p className="font-semibold text-lg">{file.name}</p>
+                    <p className="text-sm text-gray-600">{formatFileSize(file.size)}</p>
+                  </div>
+                  <button
+                    onClick={() => removeFile(file.id)}
+                    className="ml-4 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {files.length < 3 && (
+          <p className="text-lg text-gray-600">
+            Upload at least {3 - files.length} more file{3 - files.length !== 1 ? 's' : ''} to continue
+          </p>
+        )}
 
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="px-10 py-5 bg-primary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-primary-dark/90 transition-colors"
+            disabled={files.length < 3}
+            className={`px-10 py-5 font-bold text-2xl rounded-2xl border-2 transition-colors ${
+              files.length >= 3
+                ? "bg-primary-dark text-text-light border-primary-dark hover:bg-primary-dark/90"
+                : "bg-gray-300 text-gray-500 border-gray-300 cursor-not-allowed"
+            }`}
           >
             Next
           </button>
