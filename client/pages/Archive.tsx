@@ -121,7 +121,7 @@ export default function Archive() {
               </clipPath>
             </defs>
           </svg>
-          <p className="text-2xl text-center max-w-md">Upload PDF and image files here</p>
+          <p className="text-2xl text-center max-w-md w-full">Upload PDF and image files here</p>
           <input
             id="file-input"
             type="file"
