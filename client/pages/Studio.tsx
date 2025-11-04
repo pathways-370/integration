@@ -219,7 +219,8 @@ export default function Studio() {
               key={index}
               draggable
               onDragStart={() => handleDragStart(content, 'content')}
-              className="w-full md:w-[calc(33.333%-14px)] px-10 py-7 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
+              className="w-full md:w-[calc(33.333%-14px)] px-10 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
+              style={{ padding: '30px 40px' }}
             >
               <p className="text-base leading-6">{content}</p>
             </div>
