@@ -115,7 +115,7 @@ export function LocationBlock({
       {/* Instructions section */}
       <div className="p-10 flex flex-col gap-5 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
         <div className="flex flex-col gap-2 w-full">
-          <label className="text-lg">Add instructions on how to move to the next space.</label>
+          <label className="text-lg italic">Add instructions on how to move to the next space.</label>
           <div className="relative">
             <textarea
               value={instructions}
