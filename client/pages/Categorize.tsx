@@ -150,7 +150,7 @@ export default function Categorize() {
               <div className="w-1/4 flex flex-col gap-2.5">
                 <h4 className="text-xl font-bold">Category</h4>
                 <div className="flex flex-wrap gap-2">
-                  {allTags.map((tag) => {
+                  {selectedTags.map((tag) => {
                     const isAISuggested = aiSuggestedTags.includes(tag);
                     const isSelected = fileStates[file.id]?.selectedTags?.includes(tag);
                     return (
