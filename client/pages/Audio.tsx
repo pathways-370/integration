@@ -64,17 +64,17 @@ export default function Audio() {
           <span className="text-xl sm:text-2xl font-bold text-secondary-text">Add New Version</span>
         </button>
 
-        <div className="flex justify-between items-center pt-10 flex-wrap gap-5 sm:gap-0 sm:justify-between sm:flex-nowrap">
+        <div className="flex justify-center items-start pt-10 flex-wrap gap-5 sm:gap-0 sm:justify-between sm:items-center sm:flex-nowrap">
           <button
             onClick={() => navigate("/studio")}
-            className="px-5 sm:px-10 py-3 sm:py-5 bg-white text-primary-dark font-bold text-lg sm:text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5"
+            className="px-5 sm:px-10 py-3 sm:py-5 bg-white text-primary-dark font-bold text-lg sm:text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center justify-center gap-5 w-full sm:w-auto"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M11 1.55228C11.1751 1.37719 11.383 1.2383 11.6117 1.14353C11.8405 1.04877 12.0857 1 12.3333 1C12.581 1 12.8262 1.04877 13.0549 1.14353C13.2837 1.2383 13.4916 1.37719 13.6667 1.55228C13.8418 1.72738 13.9807 1.93525 14.0754 2.16402C14.1702 2.3928 14.219 2.63799 14.219 2.88562C14.219 3.13324 14.1702 3.37844 14.0754 3.60721C13.9807 3.83599 13.8418 4.04386 13.6667 4.21895L4.66667 13.2189L1 14.2189L2 10.5523L11 1.55228Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Return to Studio
           </button>
-          <button className="px-5 sm:px-10 py-3 sm:py-5 bg-highlight-primary text-text-light font-bold text-lg sm:text-2xl rounded-2xl border-2 border-highlight-primary hover:bg-highlight-primary/90 transition-colors">
+          <button className="px-5 sm:px-10 py-3 sm:py-5 bg-highlight-primary text-text-light font-bold text-lg sm:text-2xl rounded-2xl border-2 border-highlight-primary hover:bg-highlight-primary/90 transition-colors w-full sm:w-auto">
             Publish
           </button>
         </div>
