@@ -11,6 +11,7 @@ interface LocationBlockProps {
   onBlockDragStart?: (content: string, type: 'location' | 'content', sourceLocationId: string) => void;
   onDelete?: () => void;
   onRemoveBlock?: (content: string, type: 'location' | 'content') => void;
+  onBlockDragEnd?: (sourceLocationId: string | undefined, content: string, type: 'location' | 'content') => void;
 }
 
 export function LocationBlock({
