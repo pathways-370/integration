@@ -167,6 +167,7 @@ export default function Studio() {
       const newLocation: LocationData = {
         id: `location-${Date.now()}`,
         title: newLocationName.trim(),
+        locationSpecificContents: [],
         contentBlocks: [],
         instructions: "",
       };
