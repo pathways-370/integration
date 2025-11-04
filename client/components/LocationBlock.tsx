@@ -9,6 +9,7 @@ interface LocationBlockProps {
   onTitleClick?: () => void;
   locationId?: string;
   onBlockDragStart?: (content: string, type: 'location' | 'content', sourceLocationId: string) => void;
+  onDelete?: () => void;
 }
 
 export function LocationBlock({
@@ -22,15 +23,30 @@ export function LocationBlock({
   onTitleClick,
   locationId,
   onBlockDragStart,
+  onDelete,
 }: LocationBlockProps) {
   if (!isExpanded) {
     return (
       <div
-        className="w-full p-10 border-2 rounded-2xl bg-white cursor-pointer hover:shadow-md transition-shadow location-title"
+        className="w-full p-10 border-2 rounded-2xl bg-white cursor-pointer hover:shadow-md transition-shadow location-title flex items-center justify-between group"
         style={{ borderColor: "rgba(155, 155, 155, 1)" }}
         onClick={onTitleClick}
       >
         <h3 className="text-4xl font-bold">{title}</h3>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            if (confirm(`Delete location "${title}"? Any blocks inside will be returned to the bank.`)) {
+              onDelete?.();
+            }
+          }}
+          className="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-red-100 rounded-lg"
+          title="Delete location"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5H17M8 9V15M12 9V15M4 5L5 16C5 16.5304 5.21071 17.0391 5.58579 17.4142C5.96086 17.7893 6.46957 18 7 18H13C13.5304 18 14.0391 17.7893 14.4142 17.4142C14.7893 17.0391 15 16.5304 15 16L16 5M7 5V3C7 2.73478 7.10536 2.48043 7.29289 2.29289C7.48043 2.10536 7.73478 2 8 2H12C12.2652 2 12.5196 2.10536 12.7071 2.29289C12.8946 2.48043 13 2.73478 13 3V5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
       </div>
     );
   }
@@ -41,7 +57,23 @@ export function LocationBlock({
       style={{ border: "2px solid rgba(155, 155, 155, 1)" }}
       onClick={(e) => e.stopPropagation()}
     >
-      <h3 className="text-4xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
+      <div className="flex items-center justify-between w-full">
+        <h3 className="text-4xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            if (confirm(`Delete location "${title}"? Any blocks inside will be returned to the bank.`)) {
+              onDelete?.();
+            }
+          }}
+          className="p-2 hover:bg-red-100 rounded-lg transition-colors"
+          title="Delete location"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5H17M8 9V15M12 9V15M4 5L5 16C5 16.5304 5.21071 17.0391 5.58579 17.4142C5.96086 17.7893 6.46957 18 7 18H13C13.5304 18 14.0391 17.7893 14.4142 17.4142C14.7893 17.0391 15 16.5304 15 16L16 5M7 5V3C7 2.73478 7.10536 2.48043 7.29289 2.29289C7.48043 2.10536 7.73478 2 8 2H12C12.2652 2 12.5196 2.10536 12.7071 2.29289C12.8946 2.48043 13 2.73478 13 3V5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+      </div>
 
       {/* Main content container with blue border */}
       <div className="p-10 flex flex-col gap-10 rounded-2xl border-2 border-primary-dark bg-white shadow-md">

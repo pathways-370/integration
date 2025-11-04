@@ -108,6 +108,34 @@ export default function Studio() {
     }
   };
 
+  const handleDeleteLocation = (locationId: string) => {
+    const locationToDelete = locations.find(loc => loc.id === locationId);
+    if (!locationToDelete) return;
+
+    // Return blocks to the bank
+    const newUsedBlocks = new Set(usedBlocksSet);
+
+    // Remove location-specific content from used set
+    if (locationToDelete.locationSpecificContent) {
+      newUsedBlocks.delete(locationToDelete.locationSpecificContent);
+    }
+
+    // Remove all content blocks from used set
+    locationToDelete.contentBlocks.forEach(block => {
+      newUsedBlocks.delete(block);
+    });
+
+    setUsedBlocksSet(newUsedBlocks);
+
+    // Remove location from locations array
+    setLocations(locations.filter(loc => loc.id !== locationId));
+
+    // Remove from expanded locations if it was open
+    const newExpandedIds = new Set(expandedLocationIds);
+    newExpandedIds.delete(locationId);
+    setExpandedLocationIds(newExpandedIds);
+  };
+
   const toggleLocation = (locationId: string) => {
     const location = locations.find(loc => loc.id === locationId);
     if (location && (location.locationSpecificContent || location.contentBlocks.length > 0)) {
@@ -150,6 +178,7 @@ export default function Studio() {
                 onTitleClick={() => toggleLocation(location.id)}
                 locationId={location.id}
                 onBlockDragStart={handleDragStart}
+                onDelete={() => handleDeleteLocation(location.id)}
               />
             </div>
           ))}
