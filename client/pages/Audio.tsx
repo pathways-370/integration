@@ -64,7 +64,7 @@ export default function Audio() {
           <span className="text-xl sm:text-2xl font-bold text-secondary-text">Add New Version</span>
         </button>
 
-        <div className="flex justify-between items-center pt-10">
+        <div className="flex justify-between items-center pt-10 flex-wrap gap-5 sm:gap-0 sm:justify-between sm:flex-nowrap">
           <button
             onClick={() => navigate("/studio")}
             className="px-5 sm:px-10 py-3 sm:py-5 bg-white text-primary-dark font-bold text-lg sm:text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5"
