@@ -75,7 +75,8 @@ export default function Archive() {
           {files.map((file) => (
             <div
               key={file.id}
-              className="flex items-center justify-between p-10 border-4 border-white bg-white rounded-2xl"
+              className="flex items-center justify-between p-10 bg-white rounded-2xl"
+              style={{ border: "4px solid rgba(190, 204, 232, 1)" }}
             >
               <div className="flex items-center gap-5 flex-1">
                 <button
@@ -86,7 +87,7 @@ export default function Archive() {
                     <div className="w-5 h-5 bg-primary-dark rounded-full"></div>
                   )}
                 </button>
-                <span className="text-xl text-white">{file.name}</span>
+                <span className="text-xl" style={{ color: "#2e2d2d" }}>{file.name}</span>
               </div>
               
               <button onClick={() => removeFile(file.id)}>

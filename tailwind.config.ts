@@ -37,6 +37,8 @@ export default {
           darkgray: "#595959",
         },
         border: "#D9D9D9",
+        "file-border": "rgba(190, 204, 232, 1)",
+        "file-text": "#2e2d2d",
       },
       borderRadius: {
         lg: "16px",
