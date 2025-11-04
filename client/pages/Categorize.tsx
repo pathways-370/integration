@@ -12,22 +12,41 @@ interface UploadedFile {
 
 export default function Categorize() {
   const navigate = useNavigate();
-  const { archiveFiles } = useAppContext();
+  const { archiveFiles, categoryTags, setCategoryTags } = useAppContext();
   const uploadedFiles: UploadedFile[] = (archiveFiles || []).map((file) => ({
     id: file.id,
     name: file.name,
     selected: file.selected,
   }));
 
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [fileStates, setFileStates] = useState<Record<string, { locationSpecific: boolean; selectedTags: string[] }>>(
     uploadedFiles.reduce((acc, file) => {
       acc[file.id] = { locationSpecific: false, selectedTags: [] };
       return acc;
     }, {} as Record<string, { locationSpecific: boolean; selectedTags: string[] }>)
   );
+
+  const selectedTags = categoryTags.filter(tag => tag.isSelected).map(tag => tag.name);
+  const setSelectedTags = (tags: string[]) => {
+    const updated = categoryTags.map(tag => ({
+      ...tag,
+      isSelected: tags.includes(tag.name),
+    }));
+    setCategoryTags(updated);
+  };
+
   // Backend will provide the list of available tags
-  const [allTags, setAllTags] = useState<string[]>([]);
+  const allTags = categoryTags.map(tag => tag.name);
+  const setAllTags = (tags: string[]) => {
+    const existing = new Set(categoryTags.map(t => t.name));
+    const newTags = tags.filter(t => !existing.has(t));
+    const updated = [
+      ...categoryTags,
+      ...newTags.map(name => ({ id: `tag-${Date.now()}-${Math.random()}`, name, isSelected: false })),
+    ];
+    setCategoryTags(updated);
+  };
+
   const [newTagInput, setNewTagInput] = useState("");
 
   // Backend will provide AI-suggested tags
