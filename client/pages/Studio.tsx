@@ -205,7 +205,7 @@ export default function Studio() {
               key={index}
               draggable
               onDragStart={() => handleDragStart(content, 'location')}
-              className="w-full md:w-[calc(50%-14px)] h-auto p-5 border-2 border-primary-dark rounded-2xl flex items-start self-center cursor-move hover:shadow-lg transition-shadow"
+              className="w-full md:w-[calc(50%-14px)] h-auto px-10 py-7 border-2 border-primary-dark rounded-2xl flex items-start self-center cursor-move hover:shadow-lg transition-shadow"
             >
               <p className="text-base leading-6 h-auto self-stretch">{content}</p>
             </div>
