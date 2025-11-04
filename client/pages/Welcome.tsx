@@ -139,13 +139,13 @@ export default function Welcome() {
 
         <div className="flex flex-row flex-wrap w-full gap-5 justify-center items-center sm:justify-between">
           <button
-            className="px-10 py-5 bg-secondary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-secondary-dark hover:bg-secondary-dark/90 transition-colors w-full sm:w-auto"
+            className="px-10 py-5 bg-secondary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-secondary-dark hover:bg-secondary-dark/90 transition-colors w-full sm:w-auto order-2 sm:order-1"
           >
             Reset Project
           </button>
           <button
             onClick={handleNext}
-            className="px-10 py-5 bg-primary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-primary-dark/90 transition-colors w-full sm:w-auto"
+            className="px-10 py-5 bg-primary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-primary-dark/90 transition-colors w-full sm:w-auto order-1 sm:order-2"
           >
             Next
           </button>
