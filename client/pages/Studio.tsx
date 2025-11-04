@@ -24,6 +24,7 @@ export default function Studio() {
   const [expandedLocationIds, setExpandedLocationIds] = useState<Set<string>>(new Set());
   const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string; sourceLocationId?: string } | null>(null);
   const [usedBlocksSet, setUsedBlocksSet] = useState<Set<string>>(new Set());
+  const [newLocationName, setNewLocationName] = useState("");
 
   const locationSpecificContent = [
     "Beneath the building, the hum of the city pulses, a reminder that everything above is connected to what moves below. The tracks tell stories of workers, travelers, and the invisible rhythms of urban life.",
@@ -89,9 +90,22 @@ export default function Studio() {
   };
 
   const handleInstructionsChange = (locationId: string, value: string) => {
-    setLocations(locations.map(loc => 
+    setLocations(locations.map(loc =>
       loc.id === locationId ? { ...loc, instructions: value } : loc
     ));
+  };
+
+  const handleAddLocation = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && newLocationName.trim()) {
+      const newLocation: LocationData = {
+        id: `location-${Date.now()}`,
+        title: newLocationName.trim(),
+        contentBlocks: [],
+        instructions: "",
+      };
+      setLocations([...locations, newLocation]);
+      setNewLocationName("");
+    }
   };
 
   const toggleLocation = (locationId: string) => {
@@ -139,9 +153,14 @@ export default function Studio() {
               />
             </div>
           ))}
-          <div className="p-10 border-2 border-dashed border-border rounded-2xl">
-            <p className="text-2xl text-gray-400 italic">Add new location...</p>
-          </div>
+          <input
+            type="text"
+            value={newLocationName}
+            onChange={(e) => setNewLocationName(e.target.value)}
+            onKeyDown={handleAddLocation}
+            placeholder="Add new location..."
+            className="w-full p-10 border-2 border-dashed border-border rounded-2xl text-2xl italic text-gray-400 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-border"
+          />
         </div>
 
         {/* Location-Specific Content (Blue Border - Draggable) */}
