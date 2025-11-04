@@ -136,6 +136,25 @@ export default function Studio() {
     setExpandedLocationIds(newExpandedIds);
   };
 
+  const handleRemoveBlock = (locationId: string, content: string, type: 'location' | 'content') => {
+    // Remove block from location
+    setLocations(locations.map(loc => {
+      if (loc.id === locationId) {
+        if (type === 'location') {
+          return { ...loc, locationSpecificContent: undefined };
+        } else {
+          return { ...loc, contentBlocks: loc.contentBlocks.filter(b => b !== content) };
+        }
+      }
+      return loc;
+    }));
+
+    // Remove from used blocks set so it reappears in the bank
+    const newUsedBlocks = new Set(usedBlocksSet);
+    newUsedBlocks.delete(content);
+    setUsedBlocksSet(newUsedBlocks);
+  };
+
   const toggleLocation = (locationId: string) => {
     const location = locations.find(loc => loc.id === locationId);
     if (location && (location.locationSpecificContent || location.contentBlocks.length > 0)) {
