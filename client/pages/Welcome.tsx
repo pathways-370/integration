@@ -48,14 +48,14 @@ export default function Welcome() {
       </header>
 
       <main className="flex-1 px-8 md:px-20 py-12 md:py-20 flex flex-col gap-10">
-        <p className="text-2xl leading-8">
+        <p className="text-2xl leading-8 sm:text-2xl">
           Pathways370 helps you transform places and stories into immersive, shareable audio walks.
           Whether you're exploring local history, hidden architecture, or neighborhood culture, this
           tool helps you bring spaces to life through sound and story.
         </p>
 
         <div className="flex flex-col gap-2.5">
-          <label className="text-2xl leading-8">Location</label>
+          <label className="text-2xl leading-8 sm:text-3xl sm:font-bold">Location</label>
           <input
             type="text"
             value={location}
@@ -66,7 +66,7 @@ export default function Welcome() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <label className="text-2xl leading-8">Walk Length</label>
+          <label className="text-2xl leading-8 sm:text-3xl sm:font-bold">Walk Length</label>
           <input
             type="text"
             value={walkLength}
@@ -77,11 +77,11 @@ export default function Welcome() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <h2 className="text-4xl">Select Your Themes</h2>
+          <h2 className="text-4xl sm:text-3xl sm:font-bold sm:leading-8">Select Your Themes</h2>
           <p className="text-lg">Choose the main themes for your audio walk (select up to 3):</p>
 
-          <p className="text-2xl italic mt-2.5">
-            I want to create an audio walk themed around...
+          <p className="text-2xl italic mt-2.5 sm:text-2xl">
+            "I want to create an audio walk themed around..."
           </p>
 
           <div className="flex flex-wrap gap-8 mt-4">
@@ -114,7 +114,7 @@ export default function Welcome() {
         </div>
 
         <div className="flex flex-col justify-center gap-4">
-          <h2 className="text-4xl">Add a Short Description</h2>
+          <h2 className="text-4xl sm:text-3xl sm:font-bold sm:leading-8">Add a Short Description</h2>
           <div className="relative">
             <textarea
               value={description}
