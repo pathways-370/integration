@@ -9,7 +9,7 @@ interface VersionSectionProps {
   isMultipleVersions?: boolean;
 }
 
-export function VersionSection({ versionNumber, onDelete }: VersionSectionProps) {
+export function VersionSection({ versionNumber, onDelete, isMultipleVersions }: VersionSectionProps) {
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [transcriptContent, setTranscriptContent] = useState(`[Transcript content for Version ${versionNumber}...]`);
 
