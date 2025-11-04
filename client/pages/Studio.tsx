@@ -274,7 +274,9 @@ export default function Studio() {
 
         {/* Action Buttons */}
         <div className="flex justify-between items-center">
-          <button className="px-10 py-5 bg-white text-primary-dark font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5">
+          <button
+            onClick={() => navigate("/archive")}
+            className="px-10 py-5 bg-white text-primary-dark font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M8 3.33334V12.6667M3.33333 8.00001H12.6667"
