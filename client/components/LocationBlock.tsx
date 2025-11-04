@@ -19,7 +19,7 @@ export function LocationBlock({
 }: LocationBlockProps) {
   if (!isExpanded) {
     return (
-      <div className="p-10 border-2 rounded-2xl bg-white" style={{ borderColor: "rgba(155, 155, 155, 1)" }}>
+      <div className="w-full p-10 border-2 rounded-2xl bg-white" style={{ borderColor: "rgba(155, 155, 155, 1)" }}>
         <h3 className="text-4xl font-bold">{title}</h3>
       </div>
     );
@@ -55,7 +55,7 @@ export function LocationBlock({
         {/* Audio duration */}
         {contentBlocks.length > 0 && (
           <div className="flex items-center gap-2.5 w-full">
-            <p className="text-lg text-white">{audioDuration}</p>
+            <p className="text-lg" style={{ color: "rgba(155, 155, 155, 1)" }}>{audioDuration}</p>
           </div>
         )}
       </div>

@@ -94,7 +94,7 @@ export default function Studio() {
         </p>
 
         {/* Location Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="flex flex-row flex-wrap gap-12">
           {locations.map((location) => (
             <div
               key={location.id}
