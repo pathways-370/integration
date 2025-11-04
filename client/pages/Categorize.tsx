@@ -15,11 +15,11 @@ export default function Categorize() {
   const uploadedFiles = (location.state as any)?.uploadedFiles as UploadedFile[] || [];
 
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [fileStates, setFileStates] = useState<Record<string, { locationSpecific: boolean }>>(
+  const [fileStates, setFileStates] = useState<Record<string, { locationSpecific: boolean; selectedTags: string[] }>>(
     uploadedFiles.reduce((acc, file) => {
-      acc[file.id] = { locationSpecific: false };
+      acc[file.id] = { locationSpecific: false, selectedTags: [] };
       return acc;
-    }, {} as Record<string, { locationSpecific: boolean }>)
+    }, {} as Record<string, { locationSpecific: boolean; selectedTags: string[] }>)
   );
   // Backend will provide the list of available tags
   const [allTags, setAllTags] = useState<string[]>([]);
@@ -55,6 +55,22 @@ export default function Categorize() {
         locationSpecific: !prev[fileId]?.locationSpecific,
       },
     }));
+  };
+
+  const toggleFileTag = (fileId: string, tag: string) => {
+    setFileStates((prev) => {
+      const currentTags = prev[fileId]?.selectedTags || [];
+      const updatedTags = currentTags.includes(tag)
+        ? currentTags.filter((t) => t !== tag)
+        : [...currentTags, tag];
+      return {
+        ...prev,
+        [fileId]: {
+          ...prev[fileId],
+          selectedTags: updatedTags,
+        },
+      };
+    });
   };
 
   return (
@@ -134,12 +150,18 @@ export default function Categorize() {
               <div className="w-1/4 flex flex-col gap-2.5">
                 <h4 className="text-xl font-bold">Category</h4>
                 <div className="flex flex-wrap gap-2">
-                  {selectedTags.map((tag) => {
+                  {allTags.map((tag) => {
                     const isAISuggested = aiSuggestedTags.includes(tag);
+                    const isSelected = fileStates[file.id]?.selectedTags?.includes(tag);
                     return (
                       <button
                         key={tag}
-                        className="px-2 py-2 rounded-md text-base flex items-center gap-1 bg-gray-100 text-text-dark"
+                        onClick={() => toggleFileTag(file.id, tag)}
+                        className={`px-2 py-2 rounded-md text-base flex items-center gap-1 ${
+                          isSelected
+                            ? 'bg-primary-dark text-text-light'
+                            : 'bg-gray-100 text-text-dark'
+                        }`}
                       >
                         {isAISuggested && (
                           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
