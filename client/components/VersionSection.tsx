@@ -6,6 +6,7 @@ import { AudioPlayer } from './AudioPlayer';
 interface VersionSectionProps {
   versionNumber: number;
   onDelete?: () => void;
+  isMultipleVersions?: boolean;
 }
 
 export function VersionSection({ versionNumber, onDelete }: VersionSectionProps) {
