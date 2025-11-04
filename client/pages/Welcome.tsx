@@ -137,7 +137,7 @@ export default function Welcome() {
           </div>
         </div>
 
-        <div className="flex flex-row flex-wrap w-full justify-end">
+        <div className="flex flex-row flex-wrap w-full gap-5 justify-center items-center lg:gap-0 lg:justify-end">
           <button
             className="px-10 py-5 bg-secondary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-secondary-dark hover:bg-secondary-dark/90 transition-colors mr-auto"
           >
