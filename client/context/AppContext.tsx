@@ -9,7 +9,7 @@ import {
 interface LocationData {
   id: string;
   title: string;
-  locationSpecificContent?: string;
+  locationSpecificContents: string[];
   contentBlocks: string[];
   instructions: string;
 }
@@ -96,17 +96,19 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const STORAGE_KEY = "audio-walk-app-state";
 const DEFAULT_LOCATIONS: LocationData[] = [
-  { id: "1", title: "Subway Tracks", contentBlocks: [], instructions: "" },
-  { id: "2", title: "The Money Room", contentBlocks: [], instructions: "" },
+  { id: "1", title: "Subway Tracks", locationSpecificContents: [], contentBlocks: [], instructions: "" },
+  { id: "2", title: "The Money Room", locationSpecificContents: [], contentBlocks: [], instructions: "" },
   {
     id: "3",
     title: "The Secret Lost and Found",
+    locationSpecificContents: [],
     contentBlocks: [],
     instructions: "",
   },
   {
     id: "4",
     title: "The Communication Room",
+    locationSpecificContents: [],
     contentBlocks: [],
     instructions: "",
   },
