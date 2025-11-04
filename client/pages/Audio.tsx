@@ -1,11 +1,11 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
 import { VersionSection } from "../components/VersionSection";
+import { useAppContext } from "../context/AppContext";
 
 export default function Audio() {
   const navigate = useNavigate();
-  const [versions, setVersions] = useState<number[]>([1]);
+  const { versions, setVersions } = useAppContext();
 
   const handleAddVersion = () => {
     const newVersionNumber = Math.max(...versions) + 1;
