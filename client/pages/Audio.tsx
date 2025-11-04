@@ -50,6 +50,7 @@ export default function Audio() {
             key={versionNumber}
             versionNumber={versionNumber}
             onDelete={() => handleDeleteVersion(versionNumber)}
+            isMultipleVersions={versions.length > 1}
           />
         ))}
 
