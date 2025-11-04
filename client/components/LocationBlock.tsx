@@ -6,6 +6,7 @@ interface LocationBlockProps {
   instructions?: string;
   onInstructionsChange?: (value: string) => void;
   isExpanded?: boolean;
+  onTitleClick?: () => void;
 }
 
 export function LocationBlock({
@@ -16,18 +17,26 @@ export function LocationBlock({
   instructions = "",
   onInstructionsChange,
   isExpanded = false,
+  onTitleClick,
 }: LocationBlockProps) {
   if (!isExpanded) {
     return (
-      <div className="w-full p-10 border-2 rounded-2xl bg-white" style={{ borderColor: "rgba(155, 155, 155, 1)" }}>
+      <div
+        className="w-full p-10 border-2 rounded-2xl bg-white cursor-pointer hover:shadow-md transition-shadow location-title"
+        style={{ borderColor: "rgba(155, 155, 155, 1)" }}
+        onClick={onTitleClick}
+      >
         <h3 className="text-4xl font-bold">{title}</h3>
       </div>
     );
   }
 
   return (
-    <div className="p-10 flex flex-col gap-5 rounded-2xl border border-white bg-white">
-      <h3 className="text-4xl font-bold">{title}</h3>
+    <div
+      className="p-10 flex flex-col gap-5 rounded-2xl border border-white bg-white location-title"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <h3 className="text-4xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
 
       {/* Main content container with blue border */}
       <div className="p-10 flex flex-col gap-10 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
