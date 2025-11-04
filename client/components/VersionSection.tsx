@@ -20,7 +20,7 @@ export function VersionSection({ versionNumber, onDelete, isMultipleVersions }: 
           <div className="w-12 h-12 rounded border-4 border-primary-dark"></div>
           <h3 className="text-4xl md:text-5xl font-bold">Version {versionNumber}</h3>
         </div>
-        {onDelete && versionNumber > 1 && (
+        {onDelete && isMultipleVersions && (
           <button
             onClick={onDelete}
             className="px-4 py-2 bg-red-500 text-white font-bold rounded-lg hover:bg-red-600 transition-colors"
