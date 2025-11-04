@@ -4,11 +4,7 @@ import { Header } from "../components/Header";
 
 export default function Archive() {
   const navigate = useNavigate();
-  const [files, setFiles] = useState([
-    { id: "1", name: "File name...", selected: false },
-    { id: "2", name: "File name...", selected: false },
-    { id: "3", name: "File name...", selected: false },
-  ]);
+  const [files, setFiles] = useState<Array<{ id: string; name: string; selected: boolean }>>([]);
 
   const toggleFile = (id: string) => {
     setFiles(files.map(f => f.id === id ? { ...f, selected: !f.selected } : f));
