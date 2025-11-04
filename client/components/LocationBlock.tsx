@@ -76,7 +76,7 @@ export function LocationBlock({
       </div>
 
       {/* Main content container with blue border */}
-      <div className="p-10 flex flex-col gap-10 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
+      <div className="p-10 flex flex-col gap-5 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
         {/* Location-specific content */}
         {locationSpecificContent && (
           <div
