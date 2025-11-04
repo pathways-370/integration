@@ -101,8 +101,13 @@ export default function Archive() {
 
         <div className="flex justify-end">
           <button
-            onClick={() => navigate("/categorize")}
-            className="px-10 py-5 bg-primary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-primary-dark/90 transition-colors"
+            onClick={handleNext}
+            disabled={files.length < 3}
+            className={`px-10 py-5 font-bold text-2xl rounded-2xl border-2 transition-colors ${
+              files.length >= 3
+                ? "bg-primary-dark text-text-light border-primary-dark hover:bg-primary-dark/90"
+                : "bg-gray-300 text-gray-500 border-gray-300 cursor-not-allowed"
+            }`}
           >
             Next
           </button>
