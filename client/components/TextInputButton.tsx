@@ -50,7 +50,7 @@ export function TextInputButton({ label, placeholder = 'Other...', onSubmit }: T
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`px-7 py-2.5 font-bold text-2xl rounded-xl transition-colors shadow-md ${
+        className={`px-5 sm:px-7 py-1.5 sm:py-2.5 font-bold text-lg sm:text-2xl rounded-xl transition-colors shadow-md ${
           isOpen
             ? 'bg-secondary-dark text-white'
             : 'bg-secondary-light text-secondary-text'
