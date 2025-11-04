@@ -58,7 +58,7 @@ export function LocationBlock({
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center justify-between w-full">
-        <h3 className="text-4xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
+        <h3 className="text-3xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
         <button
           onClick={(e) => {
             e.stopPropagation();
