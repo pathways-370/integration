@@ -4,9 +4,11 @@ import { Header } from "../components/Header";
 
 export default function Categorize() {
   const navigate = useNavigate();
-  const [selectedTags, setSelectedTags] = useState(["Subway", "Money", "Lost and Found", "Communication"]);
+  const [selectedTags, setSelectedTags] = useState(["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"]);
+  const [locationSpecific, setLocationSpecific] = useState(true);
 
   const allTags = ["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"];
+  const aiSuggestedTags = ["Subway", "History"];
 
   const toggleTag = (tag: string) => {
     if (selectedTags.includes(tag)) {
@@ -32,15 +34,15 @@ export default function Categorize() {
           <div className="flex flex-wrap gap-2">
             {allTags.map((tag) => {
               const isSelected = selectedTags.includes(tag);
-              const isAISuggested = tag === "Subway" || tag === "History";
+              const isAISuggested = aiSuggestedTags.includes(tag);
               
               return (
                 <button
                   key={tag}
                   onClick={() => toggleTag(tag)}
-                  className={`px-2 py-2 rounded-md text-base flex items-center gap-2 ${
+                  className={`px-2 py-2 rounded-md text-base flex items-center gap-2 shadow-sm ${
                     isSelected
-                      ? "bg-primary-dark text-text-light shadow"
+                      ? "bg-primary-dark text-text-light"
                       : "bg-gray-100 text-text-dark"
                   }`}
                 >
@@ -55,22 +57,78 @@ export default function Categorize() {
                       />
                     </svg>
                   )}
-                  {isAISuggested && !isSelected && (
+                  {isSelected && isAISuggested && (
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                       <path
-                        d="M5 7C4.25259 7.7474 2.94474 8.32269 2.02858 8.66044C1.74301 8.76572 1.74301 9.23428 2.02858 9.33955C2.94474 9.6773 4.25259 10.2526 5 11C5.7474 11.7474 6.32269 13.0553 6.66044 13.9714C6.76572 14.257 7.23428 14.257 7.33955 13.9714C7.6773 13.0553 8.25259 11.7474 9 11C9.7474 10.2526 11.0553 9.6773 11.9714 9.33955C12.257 9.23428 12.257 8.76572 11.9714 8.66044C11.0553 8.32269 9.7474 7.7474 9 7C8.25259 6.25259 7.6773 4.94474 7.33955 4.02858C7.23428 3.74301 6.76572 3.74301 6.66044 4.02858C6.32269 4.94474 5.7474 6.25259 5 7Z"
+                        d="M5.00005 7.00003C4.25265 7.74743 2.94479 8.32272 2.02863 8.66047C1.74306 8.76575 1.74306 9.23431 2.02863 9.33958C2.94479 9.67733 4.25265 10.2526 5.00005 11C5.74745 11.7474 6.32274 13.0553 6.66049 13.9714C6.76577 14.257 7.23433 14.257 7.33961 13.9714C7.67735 13.0553 8.25264 11.7474 9.00005 11C9.74745 10.2526 11.0553 9.67733 11.9715 9.33958C12.257 9.23431 12.257 8.76575 11.9715 8.66047C11.0553 8.32272 9.74745 7.74743 9.00005 7.00003C8.25265 6.25262 7.67735 4.94477 7.33961 4.02861C7.23433 3.74304 6.76577 3.74304 6.66049 4.02861C6.32274 4.94477 5.74745 6.25262 5.00005 7.00003Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M12.1786 3.17854C11.9688 3.38826 11.6094 3.55198 11.3424 3.65306C11.2475 3.68899 11.2475 3.8466 11.3424 3.88253C11.6094 3.98361 11.9688 4.14733 12.1786 4.35705C12.3883 4.56677 12.552 4.92626 12.6531 5.19319C12.689 5.28807 12.8466 5.28807 12.8826 5.19319C12.9836 4.92626 13.1474 4.56677 13.3571 4.35705C13.5668 4.14733 13.9263 3.98361 14.1932 3.88253C14.2881 3.8466 14.2881 3.68899 14.1932 3.65306C13.9263 3.55198 13.5668 3.38826 13.3571 3.17854C13.1474 2.96882 12.9836 2.60933 12.8826 2.3424C12.8466 2.24752 12.689 2.24752 12.6531 2.3424C12.552 2.60933 12.3883 2.96882 12.1786 3.17854Z"
                         fill="currentColor"
                       />
                     </svg>
                   )}
-                  {isAISuggested && isSelected ? "✦ " : ""}
-                  {tag}
+                  <span>{tag}</span>
                 </button>
               );
             })}
             <button className="px-2 py-2 rounded-md text-base bg-white border border-primary-dark text-primary-dark">
               Add new tag...
             </button>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2.5">
+          <div className="flex items-start gap-5 p-10 border border-border rounded-2xl">
+            <div className="flex-1 flex flex-col gap-2.5">
+              <h3 className="text-xl font-bold">File name...</h3>
+              <p className="text-xl">Summary created by AI. Currently a string variable in Figma.</p>
+            </div>
+            
+            <div className="flex-1 flex flex-col gap-2.5">
+              <h4 className="text-xl font-bold">Category</h4>
+              <div className="flex flex-wrap gap-2">
+                {selectedTags.slice(0, 6).map((tag) => {
+                  const isAISuggested = aiSuggestedTags.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      className="px-2 py-2 rounded-md text-base flex items-center gap-1 bg-gray-100 text-text-dark"
+                    >
+                      {isAISuggested && (
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <path
+                            d="M4.99999 7.00003C4.25258 7.74743 2.94473 8.32272 2.02857 8.66047C1.743 8.76575 1.743 9.23431 2.02857 9.33958C2.94473 9.67733 4.25258 10.2526 4.99999 11C5.74739 11.7474 6.32268 13.0553 6.66043 13.9714C6.76571 14.257 7.23427 14.257 7.33954 13.9714C7.67729 13.0553 8.25258 11.7474 8.99999 11C9.74739 10.2526 11.0552 9.67733 11.9714 9.33958C12.257 9.23431 12.257 8.76575 11.9714 8.66047C11.0552 8.32272 9.74739 7.74743 8.99999 7.00003C8.25258 6.25262 7.67729 4.94477 7.33954 4.02861C7.23427 3.74304 6.76571 3.74304 6.66043 4.02861C6.32268 4.94477 5.74739 6.25262 4.99999 7.00003Z"
+                            fill="currentColor"
+                          />
+                          <path
+                            d="M12.1785 3.17854C11.9688 3.38826 11.6093 3.55198 11.3424 3.65306C11.2475 3.68899 11.2475 3.8466 11.3424 3.88253C11.6093 3.98361 11.9688 4.14733 12.1785 4.35705C12.3882 4.56677 12.5519 4.92626 12.653 5.19319C12.6889 5.28807 12.8466 5.28807 12.8825 5.19319C12.9836 4.92626 13.1473 4.56677 13.357 4.35705C13.5667 4.14733 13.9262 3.98361 14.1932 3.88253C14.288 3.8466 14.288 3.68899 14.1932 3.65306C13.9262 3.55198 13.5667 3.38826 13.357 3.17854C13.1473 2.96882 12.9836 2.60933 12.8825 2.3424C12.8466 2.24752 12.6889 2.24752 12.653 2.3424C12.5519 2.60933 12.3882 2.96882 12.1785 3.17854Z"
+                            fill="currentColor"
+                          />
+                        </svg>
+                      )}
+                      <span>{tag}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center gap-5 p-10 border border-border rounded-2xl min-w-[200px]">
+              <h4 className="text-xl font-bold w-full">Location Specific</h4>
+              <button 
+                onClick={() => setLocationSpecific(!locationSpecific)}
+                className="w-6 h-6 rounded border border-text-dark flex items-center justify-center"
+                style={{ backgroundColor: locationSpecific ? '#151314' : 'white' }}
+              >
+                {locationSpecific && (
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
