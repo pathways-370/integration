@@ -81,7 +81,7 @@ export function VersionSection({ versionNumber, onDelete, isMultipleVersions }: 
         Update Transcript
       </button>
 
-      <div className="p-10 border-2 border-white rounded-2xl flex flex-col gap-5">
+      <div className="px-0 sm:px-10 py-10 border-2 border-white rounded-2xl flex flex-col gap-5">
         <div className="flex justify-between items-start">
           <h4 className="text-lg sm:text-2xl font-bold">Transcript</h4>
           <button onClick={() => setTranscriptOpen(!transcriptOpen)}>
