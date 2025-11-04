@@ -47,18 +47,22 @@ export default function Audio() {
             <div className="flex-1 flex flex-col gap-4">
               <h4 className="text-3xl font-bold">Voice</h4>
               <div className="flex flex-wrap gap-4">
-                <button className="px-7 py-2.5 bg-secondary-light text-secondary-text font-bold text-2xl rounded-xl">
-                  Gender
-                </button>
-                <button className="px-7 py-2.5 bg-secondary-light text-secondary-text font-bold text-2xl rounded-xl">
-                  Age
-                </button>
-                <button className="px-7 py-2.5 bg-secondary-light text-secondary-text font-bold text-2xl rounded-xl">
-                  Tone
-                </button>
-                <button className="px-7 py-2.5 bg-secondary-light text-secondary-text font-bold text-2xl rounded-xl">
-                  Accent / Dialect
-                </button>
+                <MenuDropdown
+                  label="Gender"
+                  options={['Male', 'Female', 'Non-binary']}
+                />
+                <MenuDropdown
+                  label="Age"
+                  options={['Child', 'Young Adult', 'Adult', 'Senior']}
+                />
+                <MenuDropdown
+                  label="Tone"
+                  options={['Friendly', 'Professional', 'Casual', 'Authoritative', 'Enthusiastic']}
+                />
+                <MenuDropdown
+                  label="Accent / Dialect"
+                  options={['American', 'British', 'Australian', 'Canadian', 'Irish', 'Scottish']}
+                />
               </div>
             </div>
           </div>
