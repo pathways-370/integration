@@ -79,7 +79,7 @@ const DEFAULT_STATE = {
   dropSucceeded: false,
   versions: [1],
   versionData: {},
-  selectedFiles: [],
+  archiveFiles: [],
   categoryTags: [],
 };
 
@@ -101,7 +101,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
           dropSucceeded: parsed.dropSucceeded || false,
           versions: parsed.versions || [1],
           versionData: parsed.versionData || {},
-          selectedFiles: parsed.selectedFiles || [],
+          archiveFiles: parsed.archiveFiles || [],
           categoryTags: parsed.categoryTags || [],
         });
       } catch (error) {
@@ -121,7 +121,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
       dropSucceeded: state.dropSucceeded,
       versions: state.versions,
       versionData: state.versionData,
-      selectedFiles: state.selectedFiles,
+      archiveFiles: state.archiveFiles,
       categoryTags: state.categoryTags,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
@@ -144,8 +144,8 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
     setVersions: (versions) => setState(prev => ({ ...prev, versions })),
     versionData: state.versionData,
     setVersionData: (data) => setState(prev => ({ ...prev, versionData: data })),
-    selectedFiles: state.selectedFiles,
-    setSelectedFiles: (files) => setState(prev => ({ ...prev, selectedFiles: files })),
+    archiveFiles: state.archiveFiles,
+    setArchiveFiles: (files) => setState(prev => ({ ...prev, archiveFiles: files })),
     categoryTags: state.categoryTags,
     setCategoryTags: (tags) => setState(prev => ({ ...prev, categoryTags: tags })),
   };
