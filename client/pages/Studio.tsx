@@ -106,12 +106,6 @@ export default function Studio() {
               key={location.id}
               onDragOver={handleDragOver}
               onDrop={() => handleDrop(location.id)}
-              onClick={(e) => {
-                // Only close if clicking on the title area of collapsed view
-                if ((e.target as HTMLElement).closest('.location-title')) {
-                  toggleLocation(location.id);
-                }
-              }}
             >
               <LocationBlock
                 title={location.title}
