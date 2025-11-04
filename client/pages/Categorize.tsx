@@ -125,11 +125,11 @@ export default function Categorize() {
                 </div>
               </div>
 
-              <div className="flex flex-col items-center gap-5 p-10 border border-border rounded-2xl min-w-[200px]">
+              <div className="flex flex-col items-start gap-2.5 rounded-2xl min-w-[200px] justify-start">
                 <h4 className="text-xl font-bold w-full">Location Specific</h4>
-                <button 
+                <button
                   onClick={() => setLocationSpecific(!locationSpecific)}
-                  className="w-6 h-6 rounded border border-text-dark flex items-center justify-center"
+                  className="w-6 h-6 rounded-sm border border-text-dark flex items-center justify-center"
                   style={{ backgroundColor: locationSpecific ? '#151314' : 'white' }}
                 >
                   {locationSpecific && (
