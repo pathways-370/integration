@@ -33,7 +33,8 @@ export function LocationBlock({
 
   return (
     <div
-      className="p-10 flex flex-col gap-5 rounded-2xl border border-white bg-white location-title"
+      className="p-10 flex flex-col gap-5 rounded-2xl bg-white location-title"
+      style={{ border: "2px solid rgba(155, 155, 155, 1)" }}
       onClick={(e) => e.stopPropagation()}
     >
       <h3 className="text-4xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
