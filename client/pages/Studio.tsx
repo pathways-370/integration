@@ -154,7 +154,7 @@ export default function Studio() {
       <Header />
 
       <main className="px-8 md:px-20 py-12 md:py-20 flex flex-col gap-12">
-        <p className="text-2xl leading-8">
+        <p className="text-lg leading-8">
           Now it's time to shape your listener's journey. Each topic block is a stop on your audio
           walk, a story, sound, or scene that brings the place to life. Arrange the blocks in the
           order you want them to unfold.
