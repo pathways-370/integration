@@ -56,7 +56,7 @@ export function TextInputButton({ label, placeholder = 'Other...', onSubmit }: T
             : 'bg-secondary-light text-secondary-text'
         }`}
       >
-        {displayValue || label}
+        {label}
       </button>
 
       {isOpen && (
