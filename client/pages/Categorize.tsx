@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
+import { useAppContext } from "../context/AppContext";
 
 interface UploadedFile {
   id: string;
@@ -11,8 +12,12 @@ interface UploadedFile {
 
 export default function Categorize() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const uploadedFiles = (location.state as any)?.uploadedFiles as UploadedFile[] || [];
+  const { selectedFiles } = useAppContext();
+  const uploadedFiles: UploadedFile[] = selectedFiles.map((name, idx) => ({
+    id: `file-${idx}`,
+    name,
+    selected: false,
+  }));
 
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [fileStates, setFileStates] = useState<Record<string, { locationSpecific: boolean; selectedTags: string[] }>>(
