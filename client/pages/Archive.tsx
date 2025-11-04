@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
+import { useAppContext } from "../context/AppContext";
 
 type FileStatus = 'empty' | 'pass' | 'fail';
 
@@ -13,10 +14,20 @@ interface ArchiveFile {
 
 export default function Archive() {
   const navigate = useNavigate();
-  const [files, setFiles] = useState<ArchiveFile[]>([]);
+  const { selectedFiles, setSelectedFiles } = useAppContext();
+  const [files, setFiles] = useState<ArchiveFile[]>(
+    selectedFiles.map((name, idx) => ({
+      id: `file-${idx}`,
+      name,
+      selected: false,
+      status: 'empty' as FileStatus,
+    })) || []
+  );
 
   const removeFile = (id: string) => {
-    setFiles(files.filter(f => f.id !== id));
+    const updatedFiles = files.filter(f => f.id !== id);
+    setFiles(updatedFiles);
+    setSelectedFiles(updatedFiles.map(f => f.name));
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -27,13 +38,16 @@ export default function Archive() {
         selected: false,
         status: 'empty' as FileStatus,
       }));
-      setFiles([...files, ...newFiles]);
+      const updatedFiles = [...files, ...newFiles];
+      setFiles(updatedFiles);
+      setSelectedFiles(updatedFiles.map(f => f.name));
     }
   };
 
   const handleNext = () => {
     if (files.length >= 3) {
-      navigate("/categorize", { state: { uploadedFiles: files } });
+      setSelectedFiles(files.map(f => f.name));
+      navigate("/categorize");
     }
   };
 
