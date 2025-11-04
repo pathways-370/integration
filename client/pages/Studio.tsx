@@ -43,7 +43,7 @@ export default function Studio() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {locations.map((location, index) => (
-            <div key={index} className="p-10 border border-white rounded-2xl bg-white">
+            <div key={index} className="p-10 border-2 rounded-2xl bg-white" style={{ borderColor: "rgba(155, 155, 155, 1)" }}>
               <h3 className="text-4xl font-bold">{location}</h3>
             </div>
           ))}
@@ -56,9 +56,9 @@ export default function Studio() {
           {locationSpecificContent.map((content, index) => (
             <div
               key={index}
-              className="w-full md:w-[calc(50%-14px)] h-[170px] p-10 border-2 border-primary-dark rounded-2xl flex items-start"
+              className="w-full md:w-[calc(50%-14px)] h-auto p-10 border-2 border-primary-dark rounded-2xl flex items-start self-center"
             >
-              <p className="text-lg">{content}</p>
+              <p className="text-lg h-auto self-stretch">{content}</p>
             </div>
           ))}
         </div>
