@@ -4,6 +4,7 @@ export function Header() {
   const location = useLocation();
 
   const navItems = [
+    { path: "/welcome", label: "Start" },
     { path: "/archive", label: "Archive" },
     { path: "/categorize", label: "Categorize" },
     { path: "/studio", label: "Studio" },
