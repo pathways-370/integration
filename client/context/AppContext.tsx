@@ -187,3 +187,28 @@ export function useAppContext() {
   }
   return context;
 }
+
+export function useResetAppState() {
+  const context = useContext(AppContext);
+  if (context === undefined) {
+    throw new Error('useResetAppState must be used within an AppContextProvider');
+  }
+
+  return () => {
+    // Reset all state to defaults
+    context.setWelcomeData(DEFAULT_STATE.welcomeData);
+    context.setLocations(DEFAULT_LOCATIONS);
+    context.setExpandedLocationIds(new Set());
+    context.setDraggedContent(null);
+    context.setUsedBlocksSet(new Set());
+    context.setNewLocationName("");
+    context.setDropSucceeded(false);
+    context.setVersions([1]);
+    context.setVersionData({});
+    context.setArchiveFiles([]);
+    context.setCategoryTags([]);
+
+    // Clear localStorage
+    localStorage.removeItem(STORAGE_KEY);
+  };
+}
