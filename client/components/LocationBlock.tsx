@@ -115,39 +115,44 @@ export function LocationBlock({
       {/* Main content container with blue border */}
       <div className="p-5 sm:p-10 flex flex-col gap-5 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
         {/* Location-specific content */}
-        {locationSpecificContent && (
-          <div
-            draggable
-            onDragStart={() =>
-              onBlockDragStart?.(
-                locationSpecificContent,
-                "location",
-                locationId!,
-              )
-            }
-            onDragEnd={() =>
-              onBlockDragEnd?.(locationId, locationSpecificContent, "location")
-            }
-            className="flex justify-between items-center gap-2.5 w-full cursor-move hover:shadow-md transition-shadow rounded-lg p-1 sm:p-2 group"
-          >
-            <p className="flex-1 text-base leading-6">
-              {locationSpecificContent}
-            </p>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onRemoveBlock?.(locationSpecificContent, "location");
-              }}
-              className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 p-0.5 sm:p-1 hover:bg-gray-200 rounded-lg"
-              title="Remove block"
-            >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path
-                  d="M10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2ZM7 9C6.44772 9 6 9.44772 6 10C6 10.5523 6.44772 11 7 11C7.55228 11 8 10.5523 8 10C8 9.44772 7.55228 9 7 9ZM10 9C9.44772 9 9 9.44772 9 10C9 10.5523 9.44772 11 10 11C10.5523 11 11 10.5523 11 10C11 9.44772 10.5523 9 10 9ZM13 9C12.4477 9 12 9.44772 12 10C12 10.5523 12.4477 11 13 11C13.5523 11 14 10.5523 14 10C14 9.44772 13.5523 9 13 9Z"
-                  fill="rgba(243, 132, 60, 1)"
-                />
-              </svg>
-            </button>
+        {locationSpecificContents && locationSpecificContents.length > 0 && (
+          <div className="flex flex-col gap-2.5">
+            {locationSpecificContents.map((content, index) => (
+              <div
+                key={index}
+                draggable
+                onDragStart={() =>
+                  onBlockDragStart?.(
+                    content,
+                    "location",
+                    locationId!,
+                  )
+                }
+                onDragEnd={() =>
+                  onBlockDragEnd?.(locationId, content, "location")
+                }
+                className="flex justify-between items-center gap-2.5 w-full cursor-move hover:shadow-md transition-shadow rounded-lg p-1 sm:p-2 group"
+              >
+                <p className="flex-1 text-base leading-6">
+                  {content}
+                </p>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRemoveBlock?.(content, "location");
+                  }}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 p-0.5 sm:p-1 hover:bg-gray-200 rounded-lg"
+                  title="Remove block"
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2ZM7 9C6.44772 9 6 9.44772 6 10C6 10.5523 6.44772 11 7 11C7.55228 11 8 10.5523 8 10C8 9.44772 7.55228 9 7 9ZM10 9C9.44772 9 9 9.44772 9 10C9 10.5523 9.44772 11 10 11C10.5523 11 11 10.5523 11 10C11 9.44772 10.5523 9 10 9ZM13 9C12.4477 9 12 9.44772 12 10C12 10.5523 12.4477 11 13 11C13.5523 11 14 10.5523 14 10C14 9.44772 13.5523 9 13 9Z"
+                      fill="rgba(243, 132, 60, 1)"
+                    />
+                  </svg>
+                </button>
+              </div>
+            ))}
           </div>
         )}
 
