@@ -98,10 +98,14 @@ export default function Studio() {
           {locations.map((location) => (
             <div
               key={location.id}
-              onClick={() => toggleLocation(location.id)}
               onDragOver={handleDragOver}
               onDrop={() => handleDrop(location.id)}
-              className="cursor-pointer"
+              onClick={(e) => {
+                // Only close if clicking on the title area of collapsed view
+                if ((e.target as HTMLElement).closest('.location-title')) {
+                  toggleLocation(location.id);
+                }
+              }}
             >
               <LocationBlock
                 title={location.title}
@@ -110,6 +114,7 @@ export default function Studio() {
                 instructions={location.instructions}
                 onInstructionsChange={(value) => handleInstructionsChange(location.id, value)}
                 isExpanded={expandedLocationId === location.id}
+                onTitleClick={() => toggleLocation(location.id)}
               />
             </div>
           ))}
