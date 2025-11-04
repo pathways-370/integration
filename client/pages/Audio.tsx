@@ -71,15 +71,18 @@ export default function Audio() {
             <div className="flex-1 flex flex-col gap-4">
               <h4 className="text-3xl font-bold">Narration</h4>
               <div className="flex flex-wrap gap-4">
-                <button className="px-7 py-2.5 bg-secondary-light text-secondary-text font-bold text-2xl rounded-xl">
-                  Audience
-                </button>
-                <button className="px-7 py-2.5 bg-secondary-light text-secondary-text font-bold text-2xl rounded-xl">
-                  Speaking Style
-                </button>
-                <button className="px-7 py-2.5 bg-secondary-light text-secondary-text font-bold text-2xl rounded-xl">
-                  Extra Notes
-                </button>
+                <MenuDropdown
+                  label="Audience"
+                  options={['General', 'Families', 'Students', 'Tourists', 'Professionals', 'Art Enthusiasts']}
+                />
+                <MenuDropdown
+                  label="Speaking Style"
+                  options={['Conversational', 'Educational', 'Storytelling', 'Formal', 'Humorous']}
+                />
+                <TextInputButton
+                  label="Extra Notes"
+                  placeholder="Other..."
+                />
               </div>
             </div>
           </div>
