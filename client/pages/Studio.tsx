@@ -11,7 +11,7 @@ export default function Studio() {
     "The Communication Room",
   ];
 
-  const selectedContent = [
+  const locationSpecificContent = [
     "Beneath the building, the hum of the city pulses, a reminder that everything above is connected to what moves below. The tracks tell stories of workers, travelers, and the invisible rhythms of urban life.",
     "Once, this space held the heartbeat of the city's transit economy. Millions in coins counted and sorted daily. The air buzzed with mechanical whirring and the scent of metal and oil.",
     "Deep in the corridors, forgotten things told their own stories; umbrellas, books, rings, and half-written letters. Each item waiting to be claimed, a snapshot of a moment lost in the city's flow.",
@@ -43,8 +43,8 @@ export default function Studio() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {locations.map((location, index) => (
-            <div key={index} className="p-10 border border-border rounded-2xl">
-              <h3 className="text-4xl">{location}</h3>
+            <div key={index} className="p-10 border border-white rounded-2xl bg-white">
+              <h3 className="text-4xl font-bold">{location}</h3>
             </div>
           ))}
           <div className="p-10 border-2 border-dashed border-border rounded-2xl">
@@ -52,20 +52,20 @@ export default function Studio() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-7">
-          {selectedContent.map((content, index) => (
+        <div className="flex flex-wrap gap-7 justify-center">
+          {locationSpecificContent.map((content, index) => (
             <div
               key={index}
-              className="p-10 border-2 border-primary-dark rounded-2xl max-w-xl"
+              className="w-full md:w-[calc(50%-14px)] h-[170px] p-10 border-2 border-primary-dark rounded-2xl flex items-start"
             >
               <p className="text-lg">{content}</p>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="flex flex-wrap gap-5 justify-between">
           {generatedContent.map((content, index) => (
-            <div key={index} className="p-5 md:p-10 border-2 border-highlight-primary rounded-2xl">
+            <div key={index} className="w-full md:w-[calc(33.333%-14px)] p-10 border-2 border-highlight-primary rounded-2xl">
               <p className="text-lg leading-7">{content}</p>
             </div>
           ))}
