@@ -15,10 +15,12 @@ export default function Categorize() {
 
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [locationSpecific, setLocationSpecific] = useState(true);
-  const [allTags, setAllTags] = useState(["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"]);
+  // Backend will provide the list of available tags
+  const [allTags, setAllTags] = useState<string[]>([]);
   const [newTagInput, setNewTagInput] = useState("");
 
-  const aiSuggestedTags = ["Subway", "History"];
+  // Backend will provide AI-suggested tags
+  const [aiSuggestedTags, setAiSuggestedTags] = useState<string[]>([]);
 
   const toggleTag = (tag: string) => {
     if (selectedTags.includes(tag)) {
