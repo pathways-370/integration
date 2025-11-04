@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 export default function Welcome() {
   const navigate = useNavigate();
   const [location, setLocation] = useState("");
+  const [walkLength, setWalkLength] = useState("");
   const [themes, setThemes] = useState<string[]>([]);
   const [customTheme, setCustomTheme] = useState("");
   const [description, setDescription] = useState("");
@@ -32,10 +33,10 @@ export default function Welcome() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <header className="bg-primary-dark px-8 md:px-20 py-8 flex flex-col justify-center gap-2.5">
-        <h1 className="text-2xl md:text-4xl font-bold">
+        <h1 className="text-2xl md:text-4xl font-bold leading-8">
           <span className="text-highlight-text">Welcome to Pathways370</span>
           <br />
-          <span className="text-text-light text-xl md:text-2xl">Your AI-powered audio walk creator</span>
+          <span className="text-text-light text-xl md:text-2xl font-bold">Your AI-powered audio walk creator</span>
         </h1>
       </header>
 
@@ -46,14 +47,25 @@ export default function Welcome() {
           tool helps you bring spaces to life through sound and story.
         </p>
 
-        <div className="flex flex-col gap-3">
-          <label className="text-2xl">Location</label>
+        <div className="flex flex-col gap-2.5">
+          <label className="text-2xl leading-8">Location</label>
           <input
             type="text"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="Other..."
-            className="px-4 py-3 border border-border rounded-md text-lg italic placeholder:text-gray-400"
+            className="px-4 py-3 border border-border rounded-md text-lg italic placeholder:text-white focus:outline-none focus:ring-2 focus:ring-primary-dark"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2.5">
+          <label className="text-2xl leading-8">Walk Length</label>
+          <input
+            type="text"
+            value={walkLength}
+            onChange={(e) => setWalkLength(e.target.value)}
+            placeholder="How many minutes long would you like your walk to be?"
+            className="px-4 py-3 border border-border rounded-md text-lg italic placeholder:text-white focus:outline-none focus:ring-2 focus:ring-primary-dark"
           />
         </div>
 
@@ -67,45 +79,45 @@ export default function Welcome() {
 
           <div className="flex flex-wrap gap-8 mt-4">
             {availableThemes.map((theme) => (
-              <label key={theme} className="flex items-center gap-5 cursor-pointer">
+              <label key={theme} className="flex items-center gap-5 cursor-pointer h-10">
                 <input
                   type="checkbox"
                   checked={themes.includes(theme)}
                   onChange={() => toggleTheme(theme)}
-                  className="w-6 h-6 rounded border border-black accent-black"
+                  className="w-6 h-6 rounded border border-text-dark accent-text-dark cursor-pointer"
                   disabled={!themes.includes(theme) && themes.length >= 3}
                 />
-                <span className="text-2xl">{theme}</span>
+                <span className="text-2xl leading-8">{theme}</span>
               </label>
             ))}
-            <label className="flex items-center gap-5">
+            <label className="flex items-center gap-5 h-10">
               <input
                 type="checkbox"
-                className="w-6 h-6 rounded border border-black accent-black"
+                className="w-6 h-6 rounded border border-text-dark accent-text-dark"
               />
               <input
                 type="text"
                 value={customTheme}
                 onChange={(e) => setCustomTheme(e.target.value)}
                 placeholder="Other..."
-                className="w-60 px-4 py-3 border border-border rounded-md text-base italic placeholder:text-gray-400"
+                className="w-60 px-4 py-3 border border-border rounded-md text-base italic placeholder:text-white focus:outline-none focus:ring-2 focus:ring-primary-dark"
               />
             </label>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col justify-center gap-4">
           <h2 className="text-4xl">Add a Short Description</h2>
           <div className="relative">
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Type something here..."
-              className="w-full min-h-[80px] px-4 py-3 border border-border rounded-md text-base italic placeholder:text-gray-400 resize-none"
+              className="w-full min-h-[80px] px-4 py-3 border border-border rounded-md text-base italic placeholder:text-white resize-none focus:outline-none focus:ring-2 focus:ring-primary-dark"
               rows={3}
             />
             <svg
-              className="absolute bottom-2 right-2 w-2 h-2 text-gray-400"
+              className="absolute bottom-2 right-2 w-2 h-2 text-border pointer-events-none"
               viewBox="0 0 8 8"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
