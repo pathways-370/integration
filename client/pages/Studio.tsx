@@ -198,7 +198,7 @@ export default function Studio() {
     <div className="min-h-screen bg-white flex flex-col">
       <Header />
 
-      <main className="px-8 md:px-20 py-12 md:py-20 flex flex-col gap-12">
+      <main className="px-4 sm:px-8 md:px-20 py-6 sm:py-12 md:py-20 flex flex-col gap-12">
         <p className="text-lg leading-8">
           Now it's time to shape your listener's journey. Each topic block is a stop on your audio
           walk, a story, sound, or scene that brings the place to life. Arrange the blocks in the
@@ -235,7 +235,7 @@ export default function Studio() {
             onChange={(e) => setNewLocationName(e.target.value)}
             onKeyDown={handleAddLocation}
             placeholder="Add new location..."
-            className="p-10 rounded-2xl text-2xl italic focus:outline-none focus:ring-2"
+            className="p-5 sm:p-10 rounded-2xl text-xl sm:text-2xl italic focus:outline-none focus:ring-2"
             style={{
               color: "rgba(74, 74, 74, 1)",
               border: "3px dashed rgba(243, 132, 60, 1)",
@@ -253,7 +253,7 @@ export default function Studio() {
               draggable
               onDragStart={() => handleDragStart(content, 'location')}
               className="w-full md:w-[calc(50%-14px)] h-auto border-2 border-primary-dark rounded-2xl flex items-start self-center cursor-move hover:shadow-lg transition-shadow"
-              style={{ padding: '30px 40px' }}
+              style={{ padding: 'clamp(15px, 5vw, 40px) clamp(10px, 10vw, 40px)' }}
             >
               <p className="text-base leading-6 h-auto self-stretch">{content}</p>
             </div>
@@ -267,8 +267,8 @@ export default function Studio() {
               key={index}
               draggable
               onDragStart={() => handleDragStart(content, 'content')}
-              className="w-full md:w-[calc(33.333%-14px)] px-10 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
-              style={{ padding: '30px 40px' }}
+              className="w-full md:w-[calc(33.333%-14px)] px-5 sm:px-10 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
+              style={{ padding: 'clamp(15px, 5vw, 40px) clamp(10px, 10vw, 40px)' }}
             >
               <p className="text-base leading-6">{content}</p>
             </div>
@@ -279,7 +279,7 @@ export default function Studio() {
         <div className="flex justify-between items-center">
           <button
             onClick={() => navigate("/archive")}
-            className="px-10 py-5 bg-white text-primary-dark font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5">
+            className="px-5 sm:px-10 py-3 sm:py-5 bg-white text-primary-dark font-bold text-lg sm:text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M8 3.33334V12.6667M3.33333 8.00001H12.6667"
@@ -293,7 +293,7 @@ export default function Studio() {
           </button>
           <button
             onClick={() => navigate("/audio")}
-            className="px-10 py-5 bg-primary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-primary-dark/90 transition-colors"
+            className="px-5 sm:px-10 py-3 sm:py-5 bg-primary-dark text-text-light font-bold text-lg sm:text-2xl rounded-2xl border-2 border-primary-dark hover:bg-primary-dark/90 transition-colors"
           >
             Create Audio
           </button>

@@ -14,14 +14,14 @@ export function Header() {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="bg-primary-dark px-20 py-8 flex flex-col justify-center gap-2.5">
+    <header className="bg-primary-dark px-10 sm:px-20 py-4 sm:py-8 flex flex-col justify-center gap-2.5">
       <h1 className="text-highlight-text text-4xl font-bold">Audio Walk Creator</h1>
       <nav className="flex items-start gap-4 flex-wrap">
         {navItems.map((item) => (
           <Link
             key={item.path}
             to={item.path}
-            className={`px-2 py-2 rounded-md font-bold text-base ${
+            className={`px-1 sm:px-2 py-1 sm:py-2 rounded-md font-bold text-sm sm:text-base ${
               isActive(item.path)
                 ? "bg-white text-primary-dark"
                 : "text-white hover:bg-white/10"
