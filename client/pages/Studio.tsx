@@ -124,7 +124,13 @@ export default function Studio() {
         locations.map((loc) => {
           if (loc.id === sourceLocationId) {
             if (type === "location") {
-              return { ...loc, locationSpecificContent: content };
+              // Restore to original position if not already there
+              if (!loc.locationSpecificContents.includes(content)) {
+                return {
+                  ...loc,
+                  locationSpecificContents: [...loc.locationSpecificContents, content],
+                };
+              }
             } else {
               // Restore to original position if not already there
               if (!loc.contentBlocks.includes(content)) {
