@@ -86,6 +86,7 @@ export function LocationBlock({
           <div
             draggable
             onDragStart={() => onBlockDragStart?.(locationSpecificContent, 'location', locationId!)}
+            onDragEnd={() => onBlockDragEnd?.(locationId, locationSpecificContent, 'location')}
             className="flex justify-between items-center gap-2.5 w-full cursor-move hover:shadow-md transition-shadow rounded-lg p-2 group"
           >
             <p className="flex-1 text-base leading-6">{locationSpecificContent}</p>
