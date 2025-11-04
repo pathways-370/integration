@@ -32,7 +32,7 @@ export function LocationBlock({
         style={{ borderColor: "rgba(155, 155, 155, 1)" }}
         onClick={onTitleClick}
       >
-        <h3 className="text-4xl font-bold pr-5">{title}</h3>
+        <h3 className="text-2xl font-bold pr-5">{title}</h3>
         <button
           onClick={(e) => {
             e.stopPropagation();
