@@ -12,11 +12,11 @@ interface UploadedFile {
 
 export default function Categorize() {
   const navigate = useNavigate();
-  const { selectedFiles } = useAppContext();
-  const uploadedFiles: UploadedFile[] = selectedFiles.map((name, idx) => ({
-    id: `file-${idx}`,
-    name,
-    selected: false,
+  const { archiveFiles } = useAppContext();
+  const uploadedFiles: UploadedFile[] = (archiveFiles || []).map((file) => ({
+    id: file.id,
+    name: file.name,
+    selected: file.selected,
   }));
 
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
