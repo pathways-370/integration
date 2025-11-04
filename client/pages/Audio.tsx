@@ -117,7 +117,7 @@ export default function Audio() {
               </svg>
             </button>
 
-            <div className="w-full max-w-4xl bg-gray-100 rounded-2xl px-3.5 py-4 flex items-center gap-3 h-auto">
+            <div className="w-full max-w-4xl bg-gray-100 rounded-2xl px-3.5 py-4 flex items-center gap-3 h-auto self-stretch">
               <svg className="w-5 h-5 flex-shrink-0 cursor-pointer" viewBox="0 0 22 22" fill="none">
                 <path d="M7.33325 4.58331V17.4166L17.4166 11L7.33325 4.58331Z" fill="#1A0089"/>
               </svg>
