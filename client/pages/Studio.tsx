@@ -221,7 +221,7 @@ export default function Studio() {
               onDragStart={() => handleDragStart(content, 'content')}
               className="w-full md:w-[calc(33.333%-14px)] p-10 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
             >
-              <p className="text-lg leading-7">{content}</p>
+              <p className="text-base leading-6">{content}</p>
             </div>
           ))}
         </div>
