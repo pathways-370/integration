@@ -1,0 +1,155 @@
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+
+interface LocationData {
+  id: string;
+  title: string;
+  locationSpecificContent?: string;
+  contentBlocks: string[];
+  instructions: string;
+}
+
+interface VersionData {
+  [key: number]: {
+    transcript: string;
+    voiceSettings: {
+      gender?: string;
+      age?: string;
+      tone?: string;
+      accent?: string;
+    };
+    narrationSettings: {
+      audience?: string;
+      speakingStyle?: string;
+      extraNotes?: string;
+    };
+  };
+}
+
+interface AppContextType {
+  // Studio state
+  locations: LocationData[];
+  setLocations: (locations: LocationData[]) => void;
+  expandedLocationIds: Set<string>;
+  setExpandedLocationIds: (ids: Set<string>) => void;
+  draggedContent: { type: 'location' | 'content'; content: string; sourceLocationId?: string } | null;
+  setDraggedContent: (content: { type: 'location' | 'content'; content: string; sourceLocationId?: string } | null) => void;
+  usedBlocksSet: Set<string>;
+  setUsedBlocksSet: (blocks: Set<string>) => void;
+  newLocationName: string;
+  setNewLocationName: (name: string) => void;
+  dropSucceeded: boolean;
+  setDropSucceeded: (succeeded: boolean) => void;
+
+  // Audio state
+  versions: number[];
+  setVersions: (versions: number[]) => void;
+  versionData: VersionData;
+  setVersionData: (data: VersionData) => void;
+
+  // Archive/Categorize state
+  selectedFiles: string[];
+  setSelectedFiles: (files: string[]) => void;
+  categoryTags: string[];
+  setCategoryTags: (tags: string[]) => void;
+}
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+const STORAGE_KEY = 'audio-walk-app-state';
+const DEFAULT_LOCATIONS: LocationData[] = [
+  { id: "1", title: "Subway Tracks", contentBlocks: [], instructions: "" },
+  { id: "2", title: "The Money Room", contentBlocks: [], instructions: "" },
+  { id: "3", title: "The Secret Lost and Found", contentBlocks: [], instructions: "" },
+  { id: "4", title: "The Communication Room", contentBlocks: [], instructions: "" },
+];
+
+const DEFAULT_STATE = {
+  locations: DEFAULT_LOCATIONS,
+  expandedLocationIds: [],
+  draggedContent: null,
+  usedBlocksSet: [],
+  newLocationName: "",
+  dropSucceeded: false,
+  versions: [1],
+  versionData: {},
+  selectedFiles: [],
+  categoryTags: [],
+};
+
+export function AppContextProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState(DEFAULT_STATE);
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        setState({
+          locations: parsed.locations || DEFAULT_LOCATIONS,
+          expandedLocationIds: new Set(parsed.expandedLocationIds || []),
+          draggedContent: parsed.draggedContent || null,
+          usedBlocksSet: new Set(parsed.usedBlocksSet || []),
+          newLocationName: parsed.newLocationName || "",
+          dropSucceeded: parsed.dropSucceeded || false,
+          versions: parsed.versions || [1],
+          versionData: parsed.versionData || {},
+          selectedFiles: parsed.selectedFiles || [],
+          categoryTags: parsed.categoryTags || [],
+        });
+      } catch (error) {
+        console.error('Failed to load state from localStorage:', error);
+      }
+    }
+  }, []);
+
+  // Save to localStorage whenever state changes
+  useEffect(() => {
+    const toSave = {
+      locations: state.locations,
+      expandedLocationIds: Array.from(state.expandedLocationIds),
+      draggedContent: state.draggedContent,
+      usedBlocksSet: Array.from(state.usedBlocksSet),
+      newLocationName: state.newLocationName,
+      dropSucceeded: state.dropSucceeded,
+      versions: state.versions,
+      versionData: state.versionData,
+      selectedFiles: state.selectedFiles,
+      categoryTags: state.categoryTags,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  }, [state]);
+
+  const value: AppContextType = {
+    locations: state.locations,
+    setLocations: (locations) => setState(prev => ({ ...prev, locations })),
+    expandedLocationIds: state.expandedLocationIds,
+    setExpandedLocationIds: (ids) => setState(prev => ({ ...prev, expandedLocationIds: ids })),
+    draggedContent: state.draggedContent,
+    setDraggedContent: (content) => setState(prev => ({ ...prev, draggedContent: content })),
+    usedBlocksSet: state.usedBlocksSet,
+    setUsedBlocksSet: (blocks) => setState(prev => ({ ...prev, usedBlocksSet: blocks })),
+    newLocationName: state.newLocationName,
+    setNewLocationName: (name) => setState(prev => ({ ...prev, newLocationName: name })),
+    dropSucceeded: state.dropSucceeded,
+    setDropSucceeded: (succeeded) => setState(prev => ({ ...prev, dropSucceeded: succeeded })),
+    versions: state.versions,
+    setVersions: (versions) => setState(prev => ({ ...prev, versions })),
+    versionData: state.versionData,
+    setVersionData: (data) => setState(prev => ({ ...prev, versionData: data })),
+    selectedFiles: state.selectedFiles,
+    setSelectedFiles: (files) => setState(prev => ({ ...prev, selectedFiles: files })),
+    categoryTags: state.categoryTags,
+    setCategoryTags: (tags) => setState(prev => ({ ...prev, categoryTags: tags })),
+  };
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+}
+
+export function useAppContext() {
+  const context = useContext(AppContext);
+  if (context === undefined) {
+    throw new Error('useAppContext must be used within an AppContextProvider');
+  }
+  return context;
+}
