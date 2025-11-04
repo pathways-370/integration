@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { useAppContext } from "../context/AppContext";
+import { useAppContext, useResetAppState } from "../context/AppContext";
 
 export default function Welcome() {
   const navigate = useNavigate();
   const { welcomeData, setWelcomeData } = useAppContext();
+  const resetAppState = useResetAppState();
 
   const location = welcomeData.location;
   const setLocation = (value: string) => setWelcomeData({ location: value });
@@ -139,6 +140,7 @@ export default function Welcome() {
 
         <div className="flex flex-row flex-wrap w-full gap-5 justify-center items-center sm:justify-between">
           <button
+            onClick={resetAppState}
             className="px-10 py-5 bg-secondary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-secondary-dark hover:bg-secondary-dark/90 transition-colors w-full sm:w-auto order-2 sm:order-1"
           >
             Reset Project
