@@ -21,7 +21,7 @@ export default function Studio() {
     { id: "4", title: "The Communication Room", contentBlocks: [], instructions: "" },
   ]);
 
-  const [expandedLocationId, setExpandedLocationId] = useState<string | null>(null);
+  const [expandedLocationIds, setExpandedLocationIds] = useState<Set<string>>(new Set());
   const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string } | null>(null);
   const [usedBlocksSet, setUsedBlocksSet] = useState<Set<string>>(new Set());
 
@@ -72,7 +72,10 @@ export default function Studio() {
     setUsedBlocksSet(newUsedBlocks);
 
     setDraggedContent(null);
-    setExpandedLocationId(locationId);
+    // Add to expanded locations
+    const newExpandedIds = new Set(expandedLocationIds);
+    newExpandedIds.add(locationId);
+    setExpandedLocationIds(newExpandedIds);
   };
 
   const handleInstructionsChange = (locationId: string, value: string) => {
@@ -84,7 +87,13 @@ export default function Studio() {
   const toggleLocation = (locationId: string) => {
     const location = locations.find(loc => loc.id === locationId);
     if (location && (location.locationSpecificContent || location.contentBlocks.length > 0)) {
-      setExpandedLocationId(expandedLocationId === locationId ? null : locationId);
+      const newExpandedIds = new Set(expandedLocationIds);
+      if (newExpandedIds.has(locationId)) {
+        newExpandedIds.delete(locationId);
+      } else {
+        newExpandedIds.add(locationId);
+      }
+      setExpandedLocationIds(newExpandedIds);
     }
   };
 
@@ -113,7 +122,7 @@ export default function Studio() {
                 contentBlocks={location.contentBlocks}
                 instructions={location.instructions}
                 onInstructionsChange={(value) => handleInstructionsChange(location.id, value)}
-                isExpanded={expandedLocationId === location.id}
+                isExpanded={expandedLocationIds.has(location.id)}
                 onTitleClick={() => toggleLocation(location.id)}
               />
             </div>
