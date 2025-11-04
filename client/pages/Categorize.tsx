@@ -12,11 +12,12 @@ export default function Categorize() {
   const navigate = useNavigate();
   const location = useLocation();
   const uploadedFiles = (location.state as any)?.uploadedFiles as UploadedFile[] || [];
-  
+
   const [selectedTags, setSelectedTags] = useState(["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"]);
   const [locationSpecific, setLocationSpecific] = useState(true);
+  const [allTags, setAllTags] = useState(["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"]);
+  const [newTagInput, setNewTagInput] = useState("");
 
-  const allTags = ["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"];
   const aiSuggestedTags = ["Subway", "History"];
 
   const toggleTag = (tag: string) => {
@@ -24,6 +25,17 @@ export default function Categorize() {
       setSelectedTags(selectedTags.filter((t) => t !== tag));
     } else {
       setSelectedTags([...selectedTags, tag]);
+    }
+  };
+
+  const handleNewTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && newTagInput.trim()) {
+      const trimmedTag = newTagInput.trim();
+      if (!allTags.includes(trimmedTag)) {
+        setAllTags([...allTags, trimmedTag]);
+        setSelectedTags([...selectedTags, trimmedTag]);
+      }
+      setNewTagInput("");
     }
   };
 
@@ -82,9 +94,14 @@ export default function Categorize() {
                 </button>
               );
             })}
-            <button className="px-2 py-2 rounded-md text-base bg-white border border-primary-dark text-primary-dark">
-              Add new tag...
-            </button>
+            <input
+              type="text"
+              value={newTagInput}
+              onChange={(e) => setNewTagInput(e.target.value)}
+              onKeyDown={handleNewTagKeyDown}
+              placeholder="Add new tag..."
+              className="px-2 py-2 rounded-md text-base bg-white border border-primary-dark text-primary-dark placeholder:text-primary-dark/60 focus:outline-none focus:ring-2 focus:ring-primary-dark"
+            />
           </div>
         </div>
 
