@@ -66,7 +66,9 @@ export default function Studio() {
           if (draggedContent.type === "location") {
             modifiedLoc = {
               ...modifiedLoc,
-              locationSpecificContent: undefined,
+              locationSpecificContents: modifiedLoc.locationSpecificContents.filter(
+                (b) => b !== draggedContent.content,
+              ),
             };
           } else {
             modifiedLoc = {
@@ -83,7 +85,10 @@ export default function Studio() {
           if (draggedContent.type === "location") {
             modifiedLoc = {
               ...modifiedLoc,
-              locationSpecificContent: draggedContent.content,
+              locationSpecificContents: [
+                ...modifiedLoc.locationSpecificContents,
+                draggedContent.content,
+              ],
             };
           } else {
             modifiedLoc = {
@@ -208,7 +213,10 @@ export default function Studio() {
       locations.map((loc) => {
         if (loc.id === locationId) {
           if (type === "location") {
-            return { ...loc, locationSpecificContent: undefined };
+            return {
+              ...loc,
+              locationSpecificContents: loc.locationSpecificContents.filter((b) => b !== content),
+            };
           } else {
             return {
               ...loc,
