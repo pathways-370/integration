@@ -2,13 +2,18 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
 
+type FileStatus = 'empty' | 'pass' | 'fail';
+
+interface ArchiveFile {
+  id: string;
+  name: string;
+  selected: boolean;
+  status: FileStatus;
+}
+
 export default function Archive() {
   const navigate = useNavigate();
-  const [files, setFiles] = useState<Array<{ id: string; name: string; selected: boolean }>>([]);
-
-  const toggleFile = (id: string) => {
-    setFiles(files.map(f => f.id === id ? { ...f, selected: !f.selected } : f));
-  };
+  const [files, setFiles] = useState<ArchiveFile[]>([]);
 
   const removeFile = (id: string) => {
     setFiles(files.filter(f => f.id !== id));
@@ -20,6 +25,7 @@ export default function Archive() {
         id: `file-${Date.now()}-${idx}`,
         name: file.name,
         selected: false,
+        status: 'empty' as FileStatus,
       }));
       setFiles([...files, ...newFiles]);
     }
@@ -81,14 +87,24 @@ export default function Archive() {
               style={{ border: "4px solid rgba(190, 204, 232, 1)" }}
             >
               <div className="flex items-center gap-5 flex-1">
-                <button
-                  onClick={() => toggleFile(file.id)}
-                  className="w-9 h-9 rounded-full border-2 border-border flex items-center justify-center"
+                <div
+                  className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={{
+                    backgroundColor: file.status === 'pass' ? '#A3C319' : file.status === 'fail' ? '#F3843C' : 'transparent',
+                    border: file.status === 'empty' ? '2px solid #D9D9D9' : 'none',
+                  }}
                 >
-                  {file.selected && (
-                    <div className="w-5 h-5 bg-primary-dark rounded-full"></div>
+                  {file.status === 'pass' && (
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M1 8L5 13L15 3" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
                   )}
-                </button>
+                  {file.status === 'fail' && (
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <text x="8" y="12" textAnchor="middle" fontSize="14" fontWeight="bold" fill="white">!</text>
+                    </svg>
+                  )}
+                </div>
                 <span className="text-xl" style={{ color: "#2e2d2d" }}>{file.name}</span>
               </div>
               
