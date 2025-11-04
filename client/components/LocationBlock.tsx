@@ -27,6 +27,7 @@ export function LocationBlock({
   onBlockDragStart,
   onDelete,
   onRemoveBlock,
+  onBlockDragEnd,
 }: LocationBlockProps) {
   if (!isExpanded) {
     return (
