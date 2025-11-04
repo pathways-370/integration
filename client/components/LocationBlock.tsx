@@ -1,6 +1,6 @@
 interface LocationBlockProps {
   title: string;
-  locationSpecificContent?: string;
+  locationSpecificContents?: string[];
   contentBlocks?: string[];
   audioDuration?: string;
   instructions?: string;
@@ -24,7 +24,7 @@ interface LocationBlockProps {
 
 export function LocationBlock({
   title,
-  locationSpecificContent,
+  locationSpecificContents = [],
   contentBlocks = [],
   audioDuration = "~ 3 mins long audio",
   instructions = "",
