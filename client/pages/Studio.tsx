@@ -183,9 +183,9 @@ export default function Studio() {
     const newUsedBlocks = new Set(usedBlocksSet);
 
     // Remove location-specific content from used set
-    if (locationToDelete.locationSpecificContent) {
-      newUsedBlocks.delete(locationToDelete.locationSpecificContent);
-    }
+    locationToDelete.locationSpecificContents.forEach((block) => {
+      newUsedBlocks.delete(block);
+    });
 
     // Remove all content blocks from used set
     locationToDelete.contentBlocks.forEach((block) => {
