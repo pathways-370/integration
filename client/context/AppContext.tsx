@@ -25,6 +25,13 @@ interface VersionData {
   };
 }
 
+interface ArchiveFile {
+  id: string;
+  name: string;
+  selected: boolean;
+  status: 'empty' | 'pass' | 'fail';
+}
+
 interface AppContextType {
   // Studio state
   locations: LocationData[];
@@ -47,8 +54,8 @@ interface AppContextType {
   setVersionData: (data: VersionData) => void;
 
   // Archive/Categorize state
-  selectedFiles: string[];
-  setSelectedFiles: (files: string[]) => void;
+  archiveFiles: ArchiveFile[];
+  setArchiveFiles: (files: ArchiveFile[]) => void;
   categoryTags: string[];
   setCategoryTags: (tags: string[]) => void;
 }
