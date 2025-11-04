@@ -14,20 +14,13 @@ interface ArchiveFile {
 
 export default function Archive() {
   const navigate = useNavigate();
-  const { selectedFiles, setSelectedFiles } = useAppContext();
-  const [files, setFiles] = useState<ArchiveFile[]>(
-    selectedFiles.map((name, idx) => ({
-      id: `file-${idx}`,
-      name,
-      selected: false,
-      status: 'empty' as FileStatus,
-    })) || []
-  );
+  const { archiveFiles, setArchiveFiles } = useAppContext();
+  const [files, setFiles] = useState<ArchiveFile[]>(archiveFiles || []);
 
   const removeFile = (id: string) => {
     const updatedFiles = files.filter(f => f.id !== id);
     setFiles(updatedFiles);
-    setSelectedFiles(updatedFiles.map(f => f.name));
+    setArchiveFiles(updatedFiles);
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -40,13 +33,13 @@ export default function Archive() {
       }));
       const updatedFiles = [...files, ...newFiles];
       setFiles(updatedFiles);
-      setSelectedFiles(updatedFiles.map(f => f.name));
+      setArchiveFiles(updatedFiles);
     }
   };
 
   const handleNext = () => {
     if (files.length >= 3) {
-      setSelectedFiles(files.map(f => f.name));
+      setArchiveFiles(files);
       navigate("/categorize");
     }
   };
