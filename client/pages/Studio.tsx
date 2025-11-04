@@ -239,7 +239,7 @@ export default function Studio() {
     const location = locations.find((loc) => loc.id === locationId);
     if (
       location &&
-      (location.locationSpecificContent || location.contentBlocks.length > 0)
+      (location.locationSpecificContents.length > 0 || location.contentBlocks.length > 0)
     ) {
       const newExpandedIds = new Set(expandedLocationIds);
       if (newExpandedIds.has(locationId)) {
