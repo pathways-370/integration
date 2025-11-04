@@ -64,8 +64,15 @@ export default function Categorize() {
     if (e.key === "Enter" && newTagInput.trim()) {
       const trimmedTag = newTagInput.trim();
       if (!allTags.includes(trimmedTag)) {
-        setAllTags([...allTags, trimmedTag]);
-        setSelectedTags([...selectedTags, trimmedTag]);
+        const newTag = { id: `tag-${Date.now()}`, name: trimmedTag, isSelected: true };
+        setCategoryTags([...categoryTags, newTag]);
+      } else {
+        // If tag exists, select it
+        const updated = categoryTags.map(tag => ({
+          ...tag,
+          isSelected: tag.name === trimmedTag ? true : tag.isSelected,
+        }));
+        setCategoryTags(updated);
       }
       setNewTagInput("");
     }
