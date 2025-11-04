@@ -58,24 +58,27 @@ export default function Studio() {
     if (!draggedContent) return;
 
     setLocations(locations.map(loc => {
+      let modifiedLoc = loc;
+
       // Remove from source location if it came from another location
       if (draggedContent.sourceLocationId && loc.id === draggedContent.sourceLocationId) {
         if (draggedContent.type === 'location') {
-          return { ...loc, locationSpecificContent: undefined };
+          modifiedLoc = { ...modifiedLoc, locationSpecificContent: undefined };
         } else {
-          return { ...loc, contentBlocks: loc.contentBlocks.filter(b => b !== draggedContent.content) };
+          modifiedLoc = { ...modifiedLoc, contentBlocks: modifiedLoc.contentBlocks.filter(b => b !== draggedContent.content) };
         }
       }
 
       // Add to target location
       if (loc.id === locationId) {
         if (draggedContent.type === 'location') {
-          return { ...loc, locationSpecificContent: draggedContent.content };
+          modifiedLoc = { ...modifiedLoc, locationSpecificContent: draggedContent.content };
         } else {
-          return { ...loc, contentBlocks: [...loc.contentBlocks, draggedContent.content] };
+          modifiedLoc = { ...modifiedLoc, contentBlocks: [...modifiedLoc.contentBlocks, draggedContent.content] };
         }
       }
-      return loc;
+
+      return modifiedLoc;
     }));
 
     // Mark block as used so it doesn't appear in the bank anymore
