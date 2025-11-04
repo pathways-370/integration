@@ -273,7 +273,7 @@ export default function Studio() {
             >
               <LocationBlock
                 title={location.title}
-                locationSpecificContent={location.locationSpecificContent}
+                locationSpecificContents={location.locationSpecificContents}
                 contentBlocks={location.contentBlocks}
                 instructions={location.instructions}
                 onInstructionsChange={(value) =>
