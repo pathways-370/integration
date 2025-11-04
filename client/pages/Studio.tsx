@@ -1,31 +1,24 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
 import { LocationBlock } from "../components/LocationBlock";
-
-interface LocationData {
-  id: string;
-  title: string;
-  locationSpecificContent?: string;
-  contentBlocks: string[];
-  instructions: string;
-}
+import { useAppContext } from "../context/AppContext";
 
 export default function Studio() {
   const navigate = useNavigate();
-
-  const [locations, setLocations] = useState<LocationData[]>([
-    { id: "1", title: "Subway Tracks", contentBlocks: [], instructions: "" },
-    { id: "2", title: "The Money Room", contentBlocks: [], instructions: "" },
-    { id: "3", title: "The Secret Lost and Found", contentBlocks: [], instructions: "" },
-    { id: "4", title: "The Communication Room", contentBlocks: [], instructions: "" },
-  ]);
-
-  const [expandedLocationIds, setExpandedLocationIds] = useState<Set<string>>(new Set());
-  const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string; sourceLocationId?: string } | null>(null);
-  const [usedBlocksSet, setUsedBlocksSet] = useState<Set<string>>(new Set());
-  const [newLocationName, setNewLocationName] = useState("");
-  const [dropSucceeded, setDropSucceeded] = useState(false);
+  const {
+    locations,
+    setLocations,
+    expandedLocationIds,
+    setExpandedLocationIds,
+    draggedContent,
+    setDraggedContent,
+    usedBlocksSet,
+    setUsedBlocksSet,
+    newLocationName,
+    setNewLocationName,
+    dropSucceeded,
+    setDropSucceeded,
+  } = useAppContext();
 
   const locationSpecificContent = [
     "Beneath the building, the hum of the city pulses, a reminder that everything above is connected to what moves below. The tracks tell stories of workers, travelers, and the invisible rhythms of urban life.",
