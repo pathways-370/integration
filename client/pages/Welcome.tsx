@@ -9,13 +9,16 @@ export default function Welcome() {
   const location = welcomeData.location;
   const setLocation = (value: string) => setWelcomeData({ location: value });
   const walkLength = welcomeData.walkLength;
-  const setWalkLength = (value: string) => setWelcomeData({ walkLength: value });
+  const setWalkLength = (value: string) =>
+    setWelcomeData({ walkLength: value });
   const themes = welcomeData.themes;
   const setThemes = (value: string[]) => setWelcomeData({ themes: value });
   const customTheme = welcomeData.customTheme;
-  const setCustomTheme = (value: string) => setWelcomeData({ customTheme: value });
+  const setCustomTheme = (value: string) =>
+    setWelcomeData({ customTheme: value });
   const description = welcomeData.description;
-  const setDescription = (value: string) => setWelcomeData({ description: value });
+  const setDescription = (value: string) =>
+    setWelcomeData({ description: value });
 
   const availableThemes = [
     "History",
@@ -44,19 +47,24 @@ export default function Welcome() {
         <h1 className="text-2xl md:text-4xl font-bold leading-8">
           <span className="text-highlight-text">Welcome to Pathways370</span>
           <br />
-          <span className="text-text-light text-xl md:text-2xl font-bold">Your AI-powered audio walk creator</span>
+          <span className="text-text-light text-xl md:text-2xl font-bold">
+            Your AI-powered audio walk creator
+          </span>
         </h1>
       </header>
 
       <main className="flex-1 px-8 md:px-20 py-12 md:py-20 flex flex-col gap-10">
         <p className="text-2xl leading-8 sm:text-2xl">
-          Pathways370 helps you transform places and stories into immersive, shareable audio walks.
-          Whether you're exploring local history, hidden architecture, or neighborhood culture, this
-          tool helps you bring spaces to life through sound and story.
+          Pathways370 helps you transform places and stories into immersive,
+          shareable audio walks. Whether you're exploring local history, hidden
+          architecture, or neighborhood culture, this tool helps you bring
+          spaces to life through sound and story.
         </p>
 
         <div className="flex flex-col gap-2.5">
-          <label className="text-2xl leading-8 sm:text-3xl sm:font-bold">Location</label>
+          <label className="text-2xl leading-8 sm:text-3xl sm:font-bold">
+            Location
+          </label>
           <input
             type="text"
             value={location}
@@ -67,7 +75,9 @@ export default function Welcome() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <label className="text-2xl leading-8 sm:text-3xl sm:font-bold">Walk Length</label>
+          <label className="text-2xl leading-8 sm:text-3xl sm:font-bold">
+            Walk Length
+          </label>
           <input
             type="text"
             value={walkLength}
@@ -78,8 +88,12 @@ export default function Welcome() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <h2 className="text-4xl sm:text-3xl sm:font-bold sm:leading-8">Select Your Themes</h2>
-          <p className="text-lg">Choose the main themes for your audio walk (select up to 3):</p>
+          <h2 className="text-4xl sm:text-3xl sm:font-bold sm:leading-8">
+            Select Your Themes
+          </h2>
+          <p className="text-lg">
+            Choose the main themes for your audio walk (select up to 3):
+          </p>
 
           <p className="text-2xl italic mt-2.5 sm:text-2xl">
             "I want to create an audio walk themed around..."
@@ -87,7 +101,10 @@ export default function Welcome() {
 
           <div className="flex flex-wrap gap-8 mt-4">
             {availableThemes.map((theme) => (
-              <label key={theme} className="flex items-center gap-5 cursor-pointer h-10">
+              <label
+                key={theme}
+                className="flex items-center gap-5 cursor-pointer h-10"
+              >
                 <input
                   type="checkbox"
                   checked={themes.includes(theme)}
@@ -115,7 +132,9 @@ export default function Welcome() {
         </div>
 
         <div className="flex flex-col justify-center gap-4">
-          <h2 className="text-4xl sm:text-3xl sm:font-bold sm:leading-8">Add a Short Description</h2>
+          <h2 className="text-4xl sm:text-3xl sm:font-bold sm:leading-8">
+            Add a Short Description
+          </h2>
           <div className="relative">
             <textarea
               value={description}

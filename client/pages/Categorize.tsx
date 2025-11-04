@@ -19,16 +19,26 @@ export default function Categorize() {
     selected: file.selected,
   }));
 
-  const [fileStates, setFileStates] = useState<Record<string, { locationSpecific: boolean; selectedTags: string[] }>>(
-    uploadedFiles.reduce((acc, file) => {
-      acc[file.id] = { locationSpecific: false, selectedTags: [] };
-      return acc;
-    }, {} as Record<string, { locationSpecific: boolean; selectedTags: string[] }>)
+  const [fileStates, setFileStates] = useState<
+    Record<string, { locationSpecific: boolean; selectedTags: string[] }>
+  >(
+    uploadedFiles.reduce(
+      (acc, file) => {
+        acc[file.id] = { locationSpecific: false, selectedTags: [] };
+        return acc;
+      },
+      {} as Record<
+        string,
+        { locationSpecific: boolean; selectedTags: string[] }
+      >,
+    ),
   );
 
-  const selectedTags = categoryTags.filter(tag => tag.isSelected).map(tag => tag.name);
+  const selectedTags = categoryTags
+    .filter((tag) => tag.isSelected)
+    .map((tag) => tag.name);
   const setSelectedTags = (tags: string[]) => {
-    const updated = categoryTags.map(tag => ({
+    const updated = categoryTags.map((tag) => ({
       ...tag,
       isSelected: tags.includes(tag.name),
     }));
@@ -36,13 +46,17 @@ export default function Categorize() {
   };
 
   // Backend will provide the list of available tags
-  const allTags = categoryTags.map(tag => tag.name);
+  const allTags = categoryTags.map((tag) => tag.name);
   const setAllTags = (tags: string[]) => {
-    const existing = new Set(categoryTags.map(t => t.name));
-    const newTags = tags.filter(t => !existing.has(t));
+    const existing = new Set(categoryTags.map((t) => t.name));
+    const newTags = tags.filter((t) => !existing.has(t));
     const updated = [
       ...categoryTags,
-      ...newTags.map(name => ({ id: `tag-${Date.now()}-${Math.random()}`, name, isSelected: false })),
+      ...newTags.map((name) => ({
+        id: `tag-${Date.now()}-${Math.random()}`,
+        name,
+        isSelected: false,
+      })),
     ];
     setCategoryTags(updated);
   };
@@ -64,11 +78,15 @@ export default function Categorize() {
     if (e.key === "Enter" && newTagInput.trim()) {
       const trimmedTag = newTagInput.trim();
       if (!allTags.includes(trimmedTag)) {
-        const newTag = { id: `tag-${Date.now()}`, name: trimmedTag, isSelected: true };
+        const newTag = {
+          id: `tag-${Date.now()}`,
+          name: trimmedTag,
+          isSelected: true,
+        };
         setCategoryTags([...categoryTags, newTag]);
       } else {
         // If tag exists, select it
-        const updated = categoryTags.map(tag => ({
+        const updated = categoryTags.map((tag) => ({
           ...tag,
           isSelected: tag.name === trimmedTag ? true : tag.isSelected,
         }));
@@ -110,9 +128,9 @@ export default function Categorize() {
 
       <main className="px-8 md:px-20 py-12 md:py-20 flex flex-col gap-10">
         <p className="text-2xl">
-          Let AI suggest some categories for your data, or suggest your own. Then, you can assign
-          them to each document. If the information needs to be tied to a specific location, check
-          the box.
+          Let AI suggest some categories for your data, or suggest your own.
+          Then, you can assign them to each document. If the information needs
+          to be tied to a specific location, check the box.
         </p>
 
         <div className="flex flex-col gap-2.5">
@@ -121,7 +139,7 @@ export default function Categorize() {
             {allTags.map((tag) => {
               const isSelected = selectedTags.includes(tag);
               const isAISuggested = aiSuggestedTags.includes(tag);
-              
+
               return (
                 <button
                   key={tag}
@@ -172,10 +190,15 @@ export default function Categorize() {
 
         <div className="flex flex-col gap-2.5">
           {uploadedFiles.map((file) => (
-            <div key={file.id} className="flex items-start gap-5 p-10 border border-border rounded-2xl">
+            <div
+              key={file.id}
+              className="flex items-start gap-5 p-10 border border-border rounded-2xl"
+            >
               <div className="w-3/4 flex flex-col gap-2.5">
                 <h3 className="text-xl font-bold">{file.name}</h3>
-                <p className="text-xl">Summary created by AI. Currently a string variable in Figma.</p>
+                <p className="text-xl">
+                  Summary created by AI. Currently a string variable in Figma.
+                </p>
               </div>
 
               <div className="w-1/4 flex flex-col gap-2.5">
@@ -183,19 +206,25 @@ export default function Categorize() {
                 <div className="flex flex-wrap gap-2">
                   {selectedTags.map((tag) => {
                     const isAISuggested = aiSuggestedTags.includes(tag);
-                    const isSelected = fileStates[file.id]?.selectedTags?.includes(tag);
+                    const isSelected =
+                      fileStates[file.id]?.selectedTags?.includes(tag);
                     return (
                       <button
                         key={tag}
                         onClick={() => toggleFileTag(file.id, tag)}
                         className={`px-2 py-2 rounded-md text-base flex items-center gap-1 ${
                           isSelected
-                            ? 'bg-primary-dark text-text-light'
-                            : 'bg-gray-100 text-text-dark'
+                            ? "bg-primary-dark text-text-light"
+                            : "bg-gray-100 text-text-dark"
                         }`}
                       >
                         {isAISuggested && (
-                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                          >
                             <path
                               d="M4.99999 7.00003C4.25258 7.74743 2.94473 8.32272 2.02857 8.66047C1.743 8.76575 1.743 9.23431 2.02857 9.33958C2.94473 9.67733 4.25258 10.2526 4.99999 11C5.74739 11.7474 6.32268 13.0553 6.66043 13.9714C6.76571 14.257 7.23427 14.257 7.33954 13.9714C7.67729 13.0553 8.25258 11.7474 8.99999 11C9.74739 10.2526 11.0552 9.67733 11.9714 9.33958C12.257 9.23431 12.257 8.76575 11.9714 8.66047C11.0552 8.32272 9.74739 7.74743 8.99999 7.00003C8.25258 6.25262 7.67729 4.94477 7.33954 4.02861C7.23427 3.74304 6.76571 3.74304 6.66043 4.02861C6.32268 4.94477 5.74739 6.25262 4.99999 7.00003Z"
                               fill="currentColor"
@@ -218,11 +247,21 @@ export default function Categorize() {
                 <button
                   onClick={() => toggleLocationSpecific(file.id)}
                   className="w-6 h-6 rounded-sm border border-text-dark flex items-center justify-center"
-                  style={{ backgroundColor: fileStates[file.id]?.locationSpecific ? '#151314' : 'white' }}
+                  style={{
+                    backgroundColor: fileStates[file.id]?.locationSpecific
+                      ? "#151314"
+                      : "white",
+                  }}
                 >
                   {fileStates[file.id]?.locationSpecific && (
                     <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-                      <path d="M1 5L5 9L13 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      <path
+                        d="M1 5L5 9L13 1"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   )}
                 </button>

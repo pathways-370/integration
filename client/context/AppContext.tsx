@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
 
 interface LocationData {
   id: string;
@@ -29,7 +35,7 @@ interface ArchiveFile {
   id: string;
   name: string;
   selected: boolean;
-  status: 'empty' | 'pass' | 'fail';
+  status: "empty" | "pass" | "fail";
 }
 
 interface CategoryTag {
@@ -54,8 +60,18 @@ interface AppContextType {
   setLocations: (locations: LocationData[]) => void;
   expandedLocationIds: Set<string>;
   setExpandedLocationIds: (ids: Set<string>) => void;
-  draggedContent: { type: 'location' | 'content'; content: string; sourceLocationId?: string } | null;
-  setDraggedContent: (content: { type: 'location' | 'content'; content: string; sourceLocationId?: string } | null) => void;
+  draggedContent: {
+    type: "location" | "content";
+    content: string;
+    sourceLocationId?: string;
+  } | null;
+  setDraggedContent: (
+    content: {
+      type: "location" | "content";
+      content: string;
+      sourceLocationId?: string;
+    } | null,
+  ) => void;
   usedBlocksSet: Set<string>;
   setUsedBlocksSet: (blocks: Set<string>) => void;
   newLocationName: string;
@@ -78,12 +94,22 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'audio-walk-app-state';
+const STORAGE_KEY = "audio-walk-app-state";
 const DEFAULT_LOCATIONS: LocationData[] = [
   { id: "1", title: "Subway Tracks", contentBlocks: [], instructions: "" },
   { id: "2", title: "The Money Room", contentBlocks: [], instructions: "" },
-  { id: "3", title: "The Secret Lost and Found", contentBlocks: [], instructions: "" },
-  { id: "4", title: "The Communication Room", contentBlocks: [], instructions: "" },
+  {
+    id: "3",
+    title: "The Secret Lost and Found",
+    contentBlocks: [],
+    instructions: "",
+  },
+  {
+    id: "4",
+    title: "The Communication Room",
+    contentBlocks: [],
+    instructions: "",
+  },
 ];
 
 const DEFAULT_STATE = {
@@ -129,7 +155,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
           categoryTags: parsed.categoryTags || [],
         });
       } catch (error) {
-        console.error('Failed to load state from localStorage:', error);
+        console.error("Failed to load state from localStorage:", error);
       }
     }
   }, []);
@@ -154,27 +180,39 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
 
   const value: AppContextType = {
     welcomeData: state.welcomeData,
-    setWelcomeData: (data) => setState(prev => ({ ...prev, welcomeData: { ...prev.welcomeData, ...data } })),
+    setWelcomeData: (data) =>
+      setState((prev) => ({
+        ...prev,
+        welcomeData: { ...prev.welcomeData, ...data },
+      })),
     locations: state.locations,
-    setLocations: (locations) => setState(prev => ({ ...prev, locations })),
+    setLocations: (locations) => setState((prev) => ({ ...prev, locations })),
     expandedLocationIds: state.expandedLocationIds,
-    setExpandedLocationIds: (ids) => setState(prev => ({ ...prev, expandedLocationIds: ids })),
+    setExpandedLocationIds: (ids) =>
+      setState((prev) => ({ ...prev, expandedLocationIds: ids })),
     draggedContent: state.draggedContent,
-    setDraggedContent: (content) => setState(prev => ({ ...prev, draggedContent: content })),
+    setDraggedContent: (content) =>
+      setState((prev) => ({ ...prev, draggedContent: content })),
     usedBlocksSet: state.usedBlocksSet,
-    setUsedBlocksSet: (blocks) => setState(prev => ({ ...prev, usedBlocksSet: blocks })),
+    setUsedBlocksSet: (blocks) =>
+      setState((prev) => ({ ...prev, usedBlocksSet: blocks })),
     newLocationName: state.newLocationName,
-    setNewLocationName: (name) => setState(prev => ({ ...prev, newLocationName: name })),
+    setNewLocationName: (name) =>
+      setState((prev) => ({ ...prev, newLocationName: name })),
     dropSucceeded: state.dropSucceeded,
-    setDropSucceeded: (succeeded) => setState(prev => ({ ...prev, dropSucceeded: succeeded })),
+    setDropSucceeded: (succeeded) =>
+      setState((prev) => ({ ...prev, dropSucceeded: succeeded })),
     versions: state.versions,
-    setVersions: (versions) => setState(prev => ({ ...prev, versions })),
+    setVersions: (versions) => setState((prev) => ({ ...prev, versions })),
     versionData: state.versionData,
-    setVersionData: (data) => setState(prev => ({ ...prev, versionData: data })),
+    setVersionData: (data) =>
+      setState((prev) => ({ ...prev, versionData: data })),
     archiveFiles: state.archiveFiles,
-    setArchiveFiles: (files) => setState(prev => ({ ...prev, archiveFiles: files })),
+    setArchiveFiles: (files) =>
+      setState((prev) => ({ ...prev, archiveFiles: files })),
     categoryTags: state.categoryTags,
-    setCategoryTags: (tags) => setState(prev => ({ ...prev, categoryTags: tags })),
+    setCategoryTags: (tags) =>
+      setState((prev) => ({ ...prev, categoryTags: tags })),
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
@@ -183,7 +221,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
 export function useAppContext() {
   const context = useContext(AppContext);
   if (context === undefined) {
-    throw new Error('useAppContext must be used within an AppContextProvider');
+    throw new Error("useAppContext must be used within an AppContextProvider");
   }
   return context;
 }
@@ -191,7 +229,9 @@ export function useAppContext() {
 export function useResetAppState() {
   const context = useContext(AppContext);
   if (context === undefined) {
-    throw new Error('useResetAppState must be used within an AppContextProvider');
+    throw new Error(
+      "useResetAppState must be used within an AppContextProvider",
+    );
   }
 
   return () => {

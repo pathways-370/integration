@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from "react";
 
 interface TextInputButtonProps {
   label: string;
@@ -6,22 +6,29 @@ interface TextInputButtonProps {
   onSubmit?: (value: string) => void;
 }
 
-export function TextInputButton({ label, placeholder = 'Other...', onSubmit }: TextInputButtonProps) {
+export function TextInputButton({
+  label,
+  placeholder = "Other...",
+  onSubmit,
+}: TextInputButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [inputValue, setInputValue] = useState('');
-  const [displayValue, setDisplayValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
+  const [displayValue, setDisplayValue] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   useEffect(() => {
@@ -39,9 +46,9 @@ export function TextInputButton({ label, placeholder = 'Other...', onSubmit }: T
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       handleSubmit();
-    } else if (e.key === 'Escape') {
+    } else if (e.key === "Escape") {
       setIsOpen(false);
     }
   };
@@ -52,8 +59,8 @@ export function TextInputButton({ label, placeholder = 'Other...', onSubmit }: T
         onClick={() => setIsOpen(!isOpen)}
         className={`px-5 sm:px-7 py-1.5 sm:py-2.5 font-bold text-lg sm:text-2xl rounded-xl transition-colors shadow-md ${
           isOpen
-            ? 'bg-secondary-dark text-white'
-            : 'bg-secondary-light text-secondary-text'
+            ? "bg-secondary-dark text-white"
+            : "bg-secondary-light text-secondary-text"
         }`}
       >
         {label}

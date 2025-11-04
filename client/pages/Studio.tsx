@@ -39,7 +39,11 @@ export default function Studio() {
     "During World War II, the subway system became a vital lifeline—moving workers, supplies, and messages that kept the city functioning day and night.",
   ];
 
-  const handleDragStart = (content: string, type: 'location' | 'content', sourceLocationId?: string) => {
+  const handleDragStart = (
+    content: string,
+    type: "location" | "content",
+    sourceLocationId?: string,
+  ) => {
     setDraggedContent({ type, content, sourceLocationId });
   };
 
@@ -50,29 +54,51 @@ export default function Studio() {
   const handleDrop = (locationId: string) => {
     if (!draggedContent) return;
 
-    setLocations(locations.map(loc => {
-      let modifiedLoc = loc;
+    setLocations(
+      locations.map((loc) => {
+        let modifiedLoc = loc;
 
-      // Remove from source location if it came from another location
-      if (draggedContent.sourceLocationId && loc.id === draggedContent.sourceLocationId) {
-        if (draggedContent.type === 'location') {
-          modifiedLoc = { ...modifiedLoc, locationSpecificContent: undefined };
-        } else {
-          modifiedLoc = { ...modifiedLoc, contentBlocks: modifiedLoc.contentBlocks.filter(b => b !== draggedContent.content) };
+        // Remove from source location if it came from another location
+        if (
+          draggedContent.sourceLocationId &&
+          loc.id === draggedContent.sourceLocationId
+        ) {
+          if (draggedContent.type === "location") {
+            modifiedLoc = {
+              ...modifiedLoc,
+              locationSpecificContent: undefined,
+            };
+          } else {
+            modifiedLoc = {
+              ...modifiedLoc,
+              contentBlocks: modifiedLoc.contentBlocks.filter(
+                (b) => b !== draggedContent.content,
+              ),
+            };
+          }
         }
-      }
 
-      // Add to target location
-      if (loc.id === locationId) {
-        if (draggedContent.type === 'location') {
-          modifiedLoc = { ...modifiedLoc, locationSpecificContent: draggedContent.content };
-        } else {
-          modifiedLoc = { ...modifiedLoc, contentBlocks: [...modifiedLoc.contentBlocks, draggedContent.content] };
+        // Add to target location
+        if (loc.id === locationId) {
+          if (draggedContent.type === "location") {
+            modifiedLoc = {
+              ...modifiedLoc,
+              locationSpecificContent: draggedContent.content,
+            };
+          } else {
+            modifiedLoc = {
+              ...modifiedLoc,
+              contentBlocks: [
+                ...modifiedLoc.contentBlocks,
+                draggedContent.content,
+              ],
+            };
+          }
         }
-      }
 
-      return modifiedLoc;
-    }));
+        return modifiedLoc;
+      }),
+    );
 
     // Mark block as used so it doesn't appear in the bank anymore
     const newUsedBlocks = new Set(usedBlocksSet);
@@ -87,31 +113,42 @@ export default function Studio() {
     setExpandedLocationIds(newExpandedIds);
   };
 
-  const handleDragEnd = (sourceLocationId: string | undefined, content: string, type: 'location' | 'content') => {
+  const handleDragEnd = (
+    sourceLocationId: string | undefined,
+    content: string,
+    type: "location" | "content",
+  ) => {
     // If drop didn't succeed, restore the block to its source location
     if (!dropSucceeded && sourceLocationId) {
-      setLocations(locations.map(loc => {
-        if (loc.id === sourceLocationId) {
-          if (type === 'location') {
-            return { ...loc, locationSpecificContent: content };
-          } else {
-            // Restore to original position if not already there
-            if (!loc.contentBlocks.includes(content)) {
-              return { ...loc, contentBlocks: [...loc.contentBlocks, content] };
+      setLocations(
+        locations.map((loc) => {
+          if (loc.id === sourceLocationId) {
+            if (type === "location") {
+              return { ...loc, locationSpecificContent: content };
+            } else {
+              // Restore to original position if not already there
+              if (!loc.contentBlocks.includes(content)) {
+                return {
+                  ...loc,
+                  contentBlocks: [...loc.contentBlocks, content],
+                };
+              }
             }
           }
-        }
-        return loc;
-      }));
+          return loc;
+        }),
+      );
     }
     setDropSucceeded(false);
     setDraggedContent(null);
   };
 
   const handleInstructionsChange = (locationId: string, value: string) => {
-    setLocations(locations.map(loc =>
-      loc.id === locationId ? { ...loc, instructions: value } : loc
-    ));
+    setLocations(
+      locations.map((loc) =>
+        loc.id === locationId ? { ...loc, instructions: value } : loc,
+      ),
+    );
   };
 
   const handleAddLocation = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -128,7 +165,7 @@ export default function Studio() {
   };
 
   const handleDeleteLocation = (locationId: string) => {
-    const locationToDelete = locations.find(loc => loc.id === locationId);
+    const locationToDelete = locations.find((loc) => loc.id === locationId);
     if (!locationToDelete) return;
 
     // Return blocks to the bank
@@ -140,14 +177,14 @@ export default function Studio() {
     }
 
     // Remove all content blocks from used set
-    locationToDelete.contentBlocks.forEach(block => {
+    locationToDelete.contentBlocks.forEach((block) => {
       newUsedBlocks.delete(block);
     });
 
     setUsedBlocksSet(newUsedBlocks);
 
     // Remove location from locations array
-    setLocations(locations.filter(loc => loc.id !== locationId));
+    setLocations(locations.filter((loc) => loc.id !== locationId));
 
     // Remove from expanded locations if it was open
     const newExpandedIds = new Set(expandedLocationIds);
@@ -155,18 +192,27 @@ export default function Studio() {
     setExpandedLocationIds(newExpandedIds);
   };
 
-  const handleRemoveBlock = (locationId: string, content: string, type: 'location' | 'content') => {
+  const handleRemoveBlock = (
+    locationId: string,
+    content: string,
+    type: "location" | "content",
+  ) => {
     // Remove block from location
-    setLocations(locations.map(loc => {
-      if (loc.id === locationId) {
-        if (type === 'location') {
-          return { ...loc, locationSpecificContent: undefined };
-        } else {
-          return { ...loc, contentBlocks: loc.contentBlocks.filter(b => b !== content) };
+    setLocations(
+      locations.map((loc) => {
+        if (loc.id === locationId) {
+          if (type === "location") {
+            return { ...loc, locationSpecificContent: undefined };
+          } else {
+            return {
+              ...loc,
+              contentBlocks: loc.contentBlocks.filter((b) => b !== content),
+            };
+          }
         }
-      }
-      return loc;
-    }));
+        return loc;
+      }),
+    );
 
     // Remove from used blocks set so it reappears in the bank
     const newUsedBlocks = new Set(usedBlocksSet);
@@ -175,8 +221,11 @@ export default function Studio() {
   };
 
   const toggleLocation = (locationId: string) => {
-    const location = locations.find(loc => loc.id === locationId);
-    if (location && (location.locationSpecificContent || location.contentBlocks.length > 0)) {
+    const location = locations.find((loc) => loc.id === locationId);
+    if (
+      location &&
+      (location.locationSpecificContent || location.contentBlocks.length > 0)
+    ) {
       const newExpandedIds = new Set(expandedLocationIds);
       if (newExpandedIds.has(locationId)) {
         newExpandedIds.delete(locationId);
@@ -193,9 +242,10 @@ export default function Studio() {
 
       <main className="px-4 sm:px-8 md:px-20 py-6 sm:py-12 md:py-20 flex flex-col gap-12">
         <p className="text-lg leading-8">
-          Now it's time to shape your listener's journey. Each topic block is a stop on your audio
-          walk, a story, sound, or scene that brings the place to life. Arrange the blocks in the
-          order you want them to unfold.
+          Now it's time to shape your listener's journey. Each topic block is a
+          stop on your audio walk, a story, sound, or scene that brings the
+          place to life. Arrange the blocks in the order you want them to
+          unfold.
         </p>
 
         {/* Location Cards Grid */}
@@ -211,13 +261,17 @@ export default function Studio() {
                 locationSpecificContent={location.locationSpecificContent}
                 contentBlocks={location.contentBlocks}
                 instructions={location.instructions}
-                onInstructionsChange={(value) => handleInstructionsChange(location.id, value)}
+                onInstructionsChange={(value) =>
+                  handleInstructionsChange(location.id, value)
+                }
                 isExpanded={expandedLocationIds.has(location.id)}
                 onTitleClick={() => toggleLocation(location.id)}
                 locationId={location.id}
                 onBlockDragStart={handleDragStart}
                 onDelete={() => handleDeleteLocation(location.id)}
-                onRemoveBlock={(content, type) => handleRemoveBlock(location.id, content, type)}
+                onRemoveBlock={(content, type) =>
+                  handleRemoveBlock(location.id, content, type)
+                }
                 onBlockDragEnd={handleDragEnd}
               />
             </div>
@@ -240,39 +294,50 @@ export default function Studio() {
 
         {/* Location-Specific Content (Blue Border - Draggable) */}
         <div className="flex flex-wrap gap-7 justify-center">
-          {locationSpecificContent.filter(content => !usedBlocksSet.has(content)).map((content, index) => (
-            <div
-              key={index}
-              draggable
-              onDragStart={() => handleDragStart(content, 'location')}
-              className="w-full md:w-[calc(50%-14px)] h-auto border-2 border-primary-dark rounded-2xl flex items-start self-center cursor-move hover:shadow-lg transition-shadow"
-              style={{ padding: 'clamp(15px, 5vw, 40px) clamp(10px, 10vw, 40px)' }}
-            >
-              <p className="text-base leading-6 h-auto self-stretch">{content}</p>
-            </div>
-          ))}
+          {locationSpecificContent
+            .filter((content) => !usedBlocksSet.has(content))
+            .map((content, index) => (
+              <div
+                key={index}
+                draggable
+                onDragStart={() => handleDragStart(content, "location")}
+                className="w-full md:w-[calc(50%-14px)] h-auto border-2 border-primary-dark rounded-2xl flex items-start self-center cursor-move hover:shadow-lg transition-shadow"
+                style={{
+                  padding: "clamp(15px, 5vw, 40px) clamp(10px, 10vw, 40px)",
+                }}
+              >
+                <p className="text-base leading-6 h-auto self-stretch">
+                  {content}
+                </p>
+              </div>
+            ))}
         </div>
 
         {/* Generated Content Blocks (Green Border - Draggable) */}
         <div className="flex flex-wrap gap-5 justify-between">
-          {generatedContent.filter(content => !usedBlocksSet.has(content)).map((content, index) => (
-            <div
-              key={index}
-              draggable
-              onDragStart={() => handleDragStart(content, 'content')}
-              className="w-full md:w-[calc(33.333%-14px)] px-5 sm:px-10 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
-              style={{ padding: 'clamp(15px, 5vw, 40px) clamp(10px, 10vw, 40px)' }}
-            >
-              <p className="text-base leading-6">{content}</p>
-            </div>
-          ))}
+          {generatedContent
+            .filter((content) => !usedBlocksSet.has(content))
+            .map((content, index) => (
+              <div
+                key={index}
+                draggable
+                onDragStart={() => handleDragStart(content, "content")}
+                className="w-full md:w-[calc(33.333%-14px)] px-5 sm:px-10 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
+                style={{
+                  padding: "clamp(15px, 5vw, 40px) clamp(10px, 10vw, 40px)",
+                }}
+              >
+                <p className="text-base leading-6">{content}</p>
+              </div>
+            ))}
         </div>
 
         {/* Action Buttons */}
         <div className="flex justify-between items-center">
           <button
             onClick={() => navigate("/archive")}
-            className="px-5 sm:px-10 py-3 sm:py-5 bg-white text-primary-dark font-bold text-lg sm:text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5">
+            className="px-5 sm:px-10 py-3 sm:py-5 bg-white text-primary-dark font-bold text-lg sm:text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5"
+          >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M8 3.33334V12.6667M3.33333 8.00001H12.6667"
