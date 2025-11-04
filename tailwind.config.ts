@@ -20,6 +20,8 @@ export default {
         },
         secondary: {
           dark: "#F3843C",
+          light: "rgba(243, 132, 60, 0.2)",
+          text: "#D15E13",
         },
         highlight: {
           primary: "#A3C319",
