@@ -13,7 +13,7 @@ export default function Categorize() {
   const location = useLocation();
   const uploadedFiles = (location.state as any)?.uploadedFiles as UploadedFile[] || [];
 
-  const [selectedTags, setSelectedTags] = useState(["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"]);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [locationSpecific, setLocationSpecific] = useState(true);
   const [allTags, setAllTags] = useState(["Subway", "History", "Money", "Lost and Found", "Communication", "Modern"]);
   const [newTagInput, setNewTagInput] = useState("");
