@@ -1,13 +1,20 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAppContext } from "../context/AppContext";
 
 export default function Welcome() {
   const navigate = useNavigate();
-  const [location, setLocation] = useState("");
-  const [walkLength, setWalkLength] = useState("");
-  const [themes, setThemes] = useState<string[]>([]);
-  const [customTheme, setCustomTheme] = useState("");
-  const [description, setDescription] = useState("");
+  const { welcomeData, setWelcomeData } = useAppContext();
+
+  const location = welcomeData.location;
+  const setLocation = (value: string) => setWelcomeData({ location: value });
+  const walkLength = welcomeData.walkLength;
+  const setWalkLength = (value: string) => setWelcomeData({ walkLength: value });
+  const themes = welcomeData.themes;
+  const setThemes = (value: string[]) => setWelcomeData({ themes: value });
+  const customTheme = welcomeData.customTheme;
+  const setCustomTheme = (value: string) => setWelcomeData({ customTheme: value });
+  const description = welcomeData.description;
+  const setDescription = (value: string) => setWelcomeData({ description: value });
 
   const availableThemes = [
     "History",
