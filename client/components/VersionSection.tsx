@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MenuDropdown } from './MenuDropdown';
 import { TextInputButton } from './TextInputButton';
 import { AudioPlayer } from './AudioPlayer';
+import { useAppContext } from '../context/AppContext';
 
 interface VersionSectionProps {
   versionNumber: number;
@@ -11,7 +12,33 @@ interface VersionSectionProps {
 
 export function VersionSection({ versionNumber, onDelete, isMultipleVersions }: VersionSectionProps) {
   const [transcriptOpen, setTranscriptOpen] = useState(false);
-  const [transcriptContent, setTranscriptContent] = useState(`[Transcript content for Version ${versionNumber}...]`);
+  const { versionData, setVersionData } = useAppContext();
+
+  const getVersionData = () => {
+    if (!versionData[versionNumber]) {
+      versionData[versionNumber] = {
+        transcript: `[Transcript content for Version ${versionNumber}...]`,
+        voiceSettings: {},
+        narrationSettings: {},
+      };
+    }
+    return versionData[versionNumber];
+  };
+
+  const updateVersionData = (updates: any) => {
+    setVersionData({
+      ...versionData,
+      [versionNumber]: {
+        ...getVersionData(),
+        ...updates,
+      },
+    });
+  };
+
+  const transcriptContent = getVersionData().transcript;
+  const setTranscriptContent = (content: string) => {
+    updateVersionData({ transcript: content });
+  };
 
   return (
     <div className="w-full max-w-5xl mx-auto p-5 sm:p-10 md:p-15 border border-border rounded-3xl shadow-lg flex flex-col gap-10">
