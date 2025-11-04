@@ -7,6 +7,7 @@ import { TextInputButton } from "../components/TextInputButton";
 export default function Audio() {
   const navigate = useNavigate();
   const [transcriptOpen, setTranscriptOpen] = useState(false);
+  const [transcriptContent, setTranscriptContent] = useState("[Transcript content would appear here when expanded...]");
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
