@@ -10,8 +10,8 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <AppContextProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AppContextProvider>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/welcome" element={<Welcome />} />
@@ -21,8 +21,8 @@ function App() {
           <Route path="/audio" element={<Audio />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
-    </AppContextProvider>
+      </AppContextProvider>
+    </BrowserRouter>
   );
 }
 
