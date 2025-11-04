@@ -32,11 +32,11 @@ export function LocationBlock({
   if (!isExpanded) {
     return (
       <div
-        className="w-full p-10 border-2 rounded-2xl bg-white cursor-pointer hover:shadow-md transition-shadow location-title flex items-center justify-between group"
+        className="w-full p-5 sm:p-10 border-2 rounded-2xl bg-white cursor-pointer hover:shadow-md transition-shadow location-title flex items-center justify-between group"
         style={{ borderColor: "rgba(155, 155, 155, 1)" }}
         onClick={onTitleClick}
       >
-        <h3 className="text-2xl font-bold pr-5">{title}</h3>
+        <h3 className="text-lg sm:text-2xl font-bold pr-3 sm:pr-5">{title}</h3>
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -44,7 +44,7 @@ export function LocationBlock({
               onDelete?.();
             }
           }}
-          className="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-red-100 rounded-lg"
+          className="opacity-0 group-hover:opacity-100 transition-opacity p-1 sm:p-2 hover:bg-red-100 rounded-lg"
           title="Delete location"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -57,12 +57,12 @@ export function LocationBlock({
 
   return (
     <div
-      className="p-10 flex flex-col gap-5 rounded-2xl bg-white location-title"
+      className="p-5 sm:p-10 flex flex-col gap-5 rounded-2xl bg-white location-title"
       style={{ border: "2px solid rgba(155, 155, 155, 1)" }}
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center justify-between w-full">
-        <h3 className="text-3xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
+        <h3 className="text-xl sm:text-3xl font-bold cursor-pointer hover:shadow-md transition-shadow" onClick={onTitleClick}>{title}</h3>
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -70,7 +70,7 @@ export function LocationBlock({
               onDelete?.();
             }
           }}
-          className="p-2 hover:bg-red-100 rounded-lg transition-colors"
+          className="p-1 sm:p-2 hover:bg-red-100 rounded-lg transition-colors"
           title="Delete location"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -80,14 +80,14 @@ export function LocationBlock({
       </div>
 
       {/* Main content container with blue border */}
-      <div className="p-10 flex flex-col gap-5 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
+      <div className="p-5 sm:p-10 flex flex-col gap-5 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
         {/* Location-specific content */}
         {locationSpecificContent && (
           <div
             draggable
             onDragStart={() => onBlockDragStart?.(locationSpecificContent, 'location', locationId!)}
             onDragEnd={() => onBlockDragEnd?.(locationId, locationSpecificContent, 'location')}
-            className="flex justify-between items-center gap-2.5 w-full cursor-move hover:shadow-md transition-shadow rounded-lg p-2 group"
+            className="flex justify-between items-center gap-2.5 w-full cursor-move hover:shadow-md transition-shadow rounded-lg p-1 sm:p-2 group"
           >
             <p className="flex-1 text-base leading-6">{locationSpecificContent}</p>
             <button
@@ -95,7 +95,7 @@ export function LocationBlock({
                 e.stopPropagation();
                 onRemoveBlock?.(locationSpecificContent, 'location');
               }}
-              className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 p-1 hover:bg-gray-200 rounded-lg"
+              className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 p-0.5 sm:p-1 hover:bg-gray-200 rounded-lg"
               title="Remove block"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -114,7 +114,7 @@ export function LocationBlock({
                 draggable
                 onDragStart={() => onBlockDragStart?.(content, 'content', locationId!)}
                 onDragEnd={() => onBlockDragEnd?.(locationId, content, 'content')}
-                className="p-5 md:px-10 flex justify-between items-start gap-5 rounded-2xl border-2 border-highlight-primary bg-highlight-primary/10 cursor-move hover:shadow-md transition-shadow group"
+                className="p-3 sm:p-5 md:px-10 flex justify-between items-start gap-5 rounded-2xl border-2 border-highlight-primary bg-highlight-primary/10 cursor-move hover:shadow-md transition-shadow group"
               >
                 <p className="text-lg leading-7 flex-1">{content}</p>
                 <button
@@ -122,7 +122,7 @@ export function LocationBlock({
                     e.stopPropagation();
                     onRemoveBlock?.(content, 'content');
                   }}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 p-1 hover:bg-highlight-primary/20 rounded-lg"
+                  className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 p-0.5 sm:p-1 hover:bg-highlight-primary/20 rounded-lg"
                   title="Remove block"
                 >
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -143,7 +143,7 @@ export function LocationBlock({
       </div>
 
       {/* Instructions section */}
-      <div className="p-10 flex flex-col gap-5 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
+      <div className="p-5 sm:p-10 flex flex-col gap-5 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
         <div className="flex flex-col gap-2 w-full">
           <label className="text-lg italic">Add instructions on how to move to the next space.</label>
           <div className="relative">
