@@ -66,9 +66,10 @@ export default function Studio() {
           if (draggedContent.type === "location") {
             modifiedLoc = {
               ...modifiedLoc,
-              locationSpecificContents: modifiedLoc.locationSpecificContents.filter(
-                (b) => b !== draggedContent.content,
-              ),
+              locationSpecificContents:
+                modifiedLoc.locationSpecificContents.filter(
+                  (b) => b !== draggedContent.content,
+                ),
             };
           } else {
             modifiedLoc = {
@@ -133,7 +134,10 @@ export default function Studio() {
               if (!loc.locationSpecificContents.includes(content)) {
                 return {
                   ...loc,
-                  locationSpecificContents: [...loc.locationSpecificContents, content],
+                  locationSpecificContents: [
+                    ...loc.locationSpecificContents,
+                    content,
+                  ],
                 };
               }
             } else {
@@ -216,7 +220,9 @@ export default function Studio() {
           if (type === "location") {
             return {
               ...loc,
-              locationSpecificContents: loc.locationSpecificContents.filter((b) => b !== content),
+              locationSpecificContents: loc.locationSpecificContents.filter(
+                (b) => b !== content,
+              ),
             };
           } else {
             return {
@@ -239,7 +245,8 @@ export default function Studio() {
     const location = locations.find((loc) => loc.id === locationId);
     if (
       location &&
-      (location.locationSpecificContents.length > 0 || location.contentBlocks.length > 0)
+      (location.locationSpecificContents.length > 0 ||
+        location.contentBlocks.length > 0)
     ) {
       const newExpandedIds = new Set(expandedLocationIds);
       if (newExpandedIds.has(locationId)) {

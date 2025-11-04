@@ -96,8 +96,20 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const STORAGE_KEY = "audio-walk-app-state";
 const DEFAULT_LOCATIONS: LocationData[] = [
-  { id: "1", title: "Subway Tracks", locationSpecificContents: [], contentBlocks: [], instructions: "" },
-  { id: "2", title: "The Money Room", locationSpecificContents: [], contentBlocks: [], instructions: "" },
+  {
+    id: "1",
+    title: "Subway Tracks",
+    locationSpecificContents: [],
+    contentBlocks: [],
+    instructions: "",
+  },
+  {
+    id: "2",
+    title: "The Money Room",
+    locationSpecificContents: [],
+    contentBlocks: [],
+    instructions: "",
+  },
   {
     id: "3",
     title: "The Secret Lost and Found",

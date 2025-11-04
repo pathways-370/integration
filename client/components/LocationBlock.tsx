@@ -122,20 +122,14 @@ export function LocationBlock({
                 key={index}
                 draggable
                 onDragStart={() =>
-                  onBlockDragStart?.(
-                    content,
-                    "location",
-                    locationId!,
-                  )
+                  onBlockDragStart?.(content, "location", locationId!)
                 }
                 onDragEnd={() =>
                   onBlockDragEnd?.(locationId, content, "location")
                 }
                 className="flex justify-between items-center gap-2.5 w-full cursor-move hover:shadow-md transition-shadow rounded-lg p-1 sm:p-2 group"
               >
-                <p className="flex-1 text-base leading-6">
-                  {content}
-                </p>
+                <p className="flex-1 text-base leading-6">{content}</p>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
