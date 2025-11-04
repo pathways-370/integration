@@ -84,10 +84,32 @@ export default function Studio() {
     setUsedBlocksSet(newUsedBlocks);
 
     setDraggedContent(null);
+    setDropSucceeded(true);
     // Add to expanded locations
     const newExpandedIds = new Set(expandedLocationIds);
     newExpandedIds.add(locationId);
     setExpandedLocationIds(newExpandedIds);
+  };
+
+  const handleDragEnd = (sourceLocationId: string | undefined, content: string, type: 'location' | 'content') => {
+    // If drop didn't succeed, restore the block to its source location
+    if (!dropSucceeded && sourceLocationId) {
+      setLocations(locations.map(loc => {
+        if (loc.id === sourceLocationId) {
+          if (type === 'location') {
+            return { ...loc, locationSpecificContent: content };
+          } else {
+            // Restore to original position if not already there
+            if (!loc.contentBlocks.includes(content)) {
+              return { ...loc, contentBlocks: [...loc.contentBlocks, content] };
+            }
+          }
+        }
+        return loc;
+      }));
+    }
+    setDropSucceeded(false);
+    setDraggedContent(null);
   };
 
   const handleInstructionsChange = (locationId: string, value: string) => {
