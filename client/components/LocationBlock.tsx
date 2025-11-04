@@ -113,6 +113,7 @@ export function LocationBlock({
                 key={index}
                 draggable
                 onDragStart={() => onBlockDragStart?.(content, 'content', locationId!)}
+                onDragEnd={() => onBlockDragEnd?.(locationId, content, 'content')}
                 className="p-5 md:px-10 flex justify-between items-start gap-5 rounded-2xl border-2 border-highlight-primary bg-highlight-primary/10 cursor-move hover:shadow-md transition-shadow group"
               >
                 <p className="text-lg leading-7 flex-1">{content}</p>
