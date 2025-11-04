@@ -188,7 +188,11 @@ export default function Studio() {
             onChange={(e) => setNewLocationName(e.target.value)}
             onKeyDown={handleAddLocation}
             placeholder="Add new location..."
-            className="w-full p-10 border-2 border-dashed border-border rounded-2xl text-2xl italic text-gray-400 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-border"
+            className="w-full p-10 rounded-2xl text-2xl italic focus:outline-none focus:ring-2"
+            style={{
+              color: "rgba(74, 74, 74, 1)",
+              border: "3px dashed rgba(243, 132, 60, 1)",
+            }}
           />
         </div>
 
