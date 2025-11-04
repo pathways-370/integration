@@ -71,7 +71,7 @@ export function AudioPlayer({ src = 'https://www.soundhelix.com/examples/mp3/Sou
     <div className="w-full">
       <audio ref={audioRef} src={src} />
       
-      <div className="p-10 flex justify-center items-center gap-5">
+      <div className="p-10 flex flex-wrap sm:flex-nowrap justify-center items-center gap-5">
         <button
           onClick={togglePlayPause}
           className="p-4 bg-primary-dark rounded-2xl flex-shrink-0 hover:bg-primary-dark/90 transition-colors"
