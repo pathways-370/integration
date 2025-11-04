@@ -23,6 +23,7 @@ export default function Studio() {
 
   const [expandedLocationId, setExpandedLocationId] = useState<string | null>(null);
   const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string } | null>(null);
+  const [usedBlocksSet, setUsedBlocksSet] = useState<Set<string>>(new Set());
 
   const locationSpecificContent = [
     "Beneath the building, the hum of the city pulses, a reminder that everything above is connected to what moves below. The tracks tell stories of workers, travelers, and the invisible rhythms of urban life.",
@@ -64,6 +65,11 @@ export default function Studio() {
       }
       return loc;
     }));
+
+    // Mark block as used so it doesn't appear in the bank anymore
+    const newUsedBlocks = new Set(usedBlocksSet);
+    newUsedBlocks.add(draggedContent.content);
+    setUsedBlocksSet(newUsedBlocks);
 
     setDraggedContent(null);
     setExpandedLocationId(locationId);
@@ -125,7 +131,7 @@ export default function Studio() {
 
         {/* Location-Specific Content (Blue Border - Draggable) */}
         <div className="flex flex-wrap gap-7 justify-center">
-          {locationSpecificContent.map((content, index) => (
+          {locationSpecificContent.filter(content => !usedBlocksSet.has(content)).map((content, index) => (
             <div
               key={index}
               draggable
@@ -139,7 +145,7 @@ export default function Studio() {
 
         {/* Generated Content Blocks (Green Border - Draggable) */}
         <div className="flex flex-wrap gap-5 justify-between">
-          {generatedContent.map((content, index) => (
+          {generatedContent.filter(content => !usedBlocksSet.has(content)).map((content, index) => (
             <div
               key={index}
               draggable
