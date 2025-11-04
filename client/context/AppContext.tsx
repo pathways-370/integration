@@ -32,7 +32,23 @@ interface ArchiveFile {
   status: 'empty' | 'pass' | 'fail';
 }
 
+interface CategoryTag {
+  id: string;
+  name: string;
+  isSelected: boolean;
+}
+
 interface AppContextType {
+  // Welcome state
+  welcomeData: {
+    location: string;
+    walkLength: string;
+    themes: string[];
+    customTheme: string;
+    description: string;
+  };
+  setWelcomeData: (data: any) => void;
+
   // Studio state
   locations: LocationData[];
   setLocations: (locations: LocationData[]) => void;
@@ -56,8 +72,8 @@ interface AppContextType {
   // Archive/Categorize state
   archiveFiles: ArchiveFile[];
   setArchiveFiles: (files: ArchiveFile[]) => void;
-  categoryTags: string[];
-  setCategoryTags: (tags: string[]) => void;
+  categoryTags: CategoryTag[];
+  setCategoryTags: (tags: CategoryTag[]) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -71,6 +87,13 @@ const DEFAULT_LOCATIONS: LocationData[] = [
 ];
 
 const DEFAULT_STATE = {
+  welcomeData: {
+    location: "",
+    walkLength: "",
+    themes: [],
+    customTheme: "",
+    description: "",
+  },
   locations: DEFAULT_LOCATIONS,
   expandedLocationIds: [],
   draggedContent: null,
@@ -93,6 +116,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
       try {
         const parsed = JSON.parse(saved);
         setState({
+          welcomeData: parsed.welcomeData || DEFAULT_STATE.welcomeData,
           locations: parsed.locations || DEFAULT_LOCATIONS,
           expandedLocationIds: new Set(parsed.expandedLocationIds || []),
           draggedContent: parsed.draggedContent || null,
@@ -113,6 +137,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
   // Save to localStorage whenever state changes
   useEffect(() => {
     const toSave = {
+      welcomeData: state.welcomeData,
       locations: state.locations,
       expandedLocationIds: Array.from(state.expandedLocationIds),
       draggedContent: state.draggedContent,
@@ -128,6 +153,8 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
   }, [state]);
 
   const value: AppContextType = {
+    welcomeData: state.welcomeData,
+    setWelcomeData: (data) => setState(prev => ({ ...prev, welcomeData: { ...prev.welcomeData, ...data } })),
     locations: state.locations,
     setLocations: (locations) => setState(prev => ({ ...prev, locations })),
     expandedLocationIds: state.expandedLocationIds,
