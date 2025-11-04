@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
 import { MenuDropdown } from "../components/MenuDropdown";
 import { TextInputButton } from "../components/TextInputButton";
+import { AudioPlayer } from "../components/AudioPlayer";
 
 export default function Audio() {
   const navigate = useNavigate();
