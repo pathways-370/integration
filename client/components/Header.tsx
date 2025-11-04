@@ -16,7 +16,7 @@ export function Header() {
   return (
     <header className="bg-primary-dark px-20 py-8 flex flex-col justify-center gap-2.5">
       <h1 className="text-highlight-text text-4xl font-bold">Audio Walk Creator</h1>
-      <nav className="flex items-start gap-4">
+      <nav className="flex items-start gap-4 flex-wrap">
         {navItems.map((item) => (
           <Link
             key={item.path}
