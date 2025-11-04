@@ -22,7 +22,7 @@ export default function Studio() {
   ]);
 
   const [expandedLocationIds, setExpandedLocationIds] = useState<Set<string>>(new Set());
-  const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string } | null>(null);
+  const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string; sourceLocationId?: string } | null>(null);
   const [usedBlocksSet, setUsedBlocksSet] = useState<Set<string>>(new Set());
 
   const locationSpecificContent = [
@@ -44,8 +44,8 @@ export default function Studio() {
     "During World War II, the subway system became a vital lifeline—moving workers, supplies, and messages that kept the city functioning day and night.",
   ];
 
-  const handleDragStart = (content: string, type: 'location' | 'content') => {
-    setDraggedContent({ type, content });
+  const handleDragStart = (content: string, type: 'location' | 'content', sourceLocationId?: string) => {
+    setDraggedContent({ type, content, sourceLocationId });
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -56,6 +56,16 @@ export default function Studio() {
     if (!draggedContent) return;
 
     setLocations(locations.map(loc => {
+      // Remove from source location if it came from another location
+      if (draggedContent.sourceLocationId && loc.id === draggedContent.sourceLocationId) {
+        if (draggedContent.type === 'location') {
+          return { ...loc, locationSpecificContent: undefined };
+        } else {
+          return { ...loc, contentBlocks: loc.contentBlocks.filter(b => b !== draggedContent.content) };
+        }
+      }
+
+      // Add to target location
       if (loc.id === locationId) {
         if (draggedContent.type === 'location') {
           return { ...loc, locationSpecificContent: draggedContent.content };
@@ -124,6 +134,8 @@ export default function Studio() {
                 onInstructionsChange={(value) => handleInstructionsChange(location.id, value)}
                 isExpanded={expandedLocationIds.has(location.id)}
                 onTitleClick={() => toggleLocation(location.id)}
+                locationId={location.id}
+                onBlockDragStart={handleDragStart}
               />
             </div>
           ))}

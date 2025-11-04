@@ -7,6 +7,8 @@ interface LocationBlockProps {
   onInstructionsChange?: (value: string) => void;
   isExpanded?: boolean;
   onTitleClick?: () => void;
+  locationId?: string;
+  onBlockDragStart?: (content: string, type: 'location' | 'content', sourceLocationId: string) => void;
 }
 
 export function LocationBlock({
@@ -18,6 +20,8 @@ export function LocationBlock({
   onInstructionsChange,
   isExpanded = false,
   onTitleClick,
+  locationId,
+  onBlockDragStart,
 }: LocationBlockProps) {
   if (!isExpanded) {
     return (
@@ -43,7 +47,11 @@ export function LocationBlock({
       <div className="p-10 flex flex-col gap-10 rounded-2xl border-2 border-primary-dark bg-white shadow-md">
         {/* Location-specific content */}
         {locationSpecificContent && (
-          <div className="flex justify-center items-center gap-2.5 w-full">
+          <div
+            draggable
+            onDragStart={() => onBlockDragStart?.(locationSpecificContent, 'location', locationId!)}
+            className="flex justify-center items-center gap-2.5 w-full cursor-move hover:shadow-md transition-shadow rounded-lg p-2"
+          >
             <p className="flex-1 text-xl leading-8">{locationSpecificContent}</p>
           </div>
         )}
@@ -54,7 +62,9 @@ export function LocationBlock({
             {contentBlocks.map((content, index) => (
               <div
                 key={index}
-                className="p-5 md:px-10 flex flex-col gap-5 rounded-2xl border-2 border-highlight-primary bg-highlight-primary/10"
+                draggable
+                onDragStart={() => onBlockDragStart?.(content, 'content', locationId!)}
+                className="p-5 md:px-10 flex flex-col gap-5 rounded-2xl border-2 border-highlight-primary bg-highlight-primary/10 cursor-move hover:shadow-md transition-shadow"
               >
                 <p className="text-lg leading-7">{content}</p>
               </div>
