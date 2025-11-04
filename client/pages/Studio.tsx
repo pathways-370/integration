@@ -1,15 +1,28 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
+import { LocationBlock } from "../components/LocationBlock";
+
+interface LocationData {
+  id: string;
+  title: string;
+  locationSpecificContent?: string;
+  contentBlocks: string[];
+  instructions: string;
+}
 
 export default function Studio() {
   const navigate = useNavigate();
 
-  const locations = [
-    "Subway Tracks",
-    "The Money Room",
-    "The Secret Lost and Found",
-    "The Communication Room",
-  ];
+  const [locations, setLocations] = useState<LocationData[]>([
+    { id: "1", title: "Subway Tracks", contentBlocks: [], instructions: "" },
+    { id: "2", title: "The Money Room", contentBlocks: [], instructions: "" },
+    { id: "3", title: "The Secret Lost and Found", contentBlocks: [], instructions: "" },
+    { id: "4", title: "The Communication Room", contentBlocks: [], instructions: "" },
+  ]);
+
+  const [expandedLocationId, setExpandedLocationId] = useState<string | null>(null);
+  const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string } | null>(null);
 
   const locationSpecificContent = [
     "Beneath the building, the hum of the city pulses, a reminder that everything above is connected to what moves below. The tracks tell stories of workers, travelers, and the invisible rhythms of urban life.",
@@ -19,7 +32,7 @@ export default function Studio() {
   ];
 
   const generatedContent = [
-    "Beneath 370 Jay Street runs one of the earliest sections of Brooklyn's subway network, built to link boroughs and workers in the 1930s.",
+    "one of the earliest sections of Brooklyn's subway network, built to link boroughs and workers in the 1930s.",
     "For nearly half a century, this room was where every subway coin in New York ended its journey.",
     "Hidden within the building's lower corridors, the Lost Property Office quietly held fragments of millions of New Yorkers' days.",
     "The tunnels were carved by hand and machine, layered with decades of dust and echoes from passing trains.",
@@ -27,8 +40,47 @@ export default function Studio() {
     "Look to your left, in the corner you can image a bird cage that once held a peacock left on the subway train one summer afternoon. Who came back to claim it?",
     "These tracks carried not just commuters, but the pulse of a city learning to move as one.",
     "The space once buzzed with the rhythms of precision — human and mechanical keeping the city's transit economy alive.",
-    "Back then lot of books were left on the trains. Imagine a stack high book from various authors.",
+    "During World War II, the subway system became a vital lifeline—moving workers, supplies, and messages that kept the city functioning day and night.",
   ];
+
+  const handleDragStart = (content: string, type: 'location' | 'content') => {
+    setDraggedContent({ type, content });
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+  };
+
+  const handleDrop = (locationId: string) => {
+    if (!draggedContent) return;
+
+    setLocations(locations.map(loc => {
+      if (loc.id === locationId) {
+        if (draggedContent.type === 'location') {
+          return { ...loc, locationSpecificContent: draggedContent.content };
+        } else {
+          return { ...loc, contentBlocks: [...loc.contentBlocks, draggedContent.content] };
+        }
+      }
+      return loc;
+    }));
+
+    setDraggedContent(null);
+    setExpandedLocationId(locationId);
+  };
+
+  const handleInstructionsChange = (locationId: string, value: string) => {
+    setLocations(locations.map(loc => 
+      loc.id === locationId ? { ...loc, instructions: value } : loc
+    ));
+  };
+
+  const toggleLocation = (locationId: string) => {
+    const location = locations.find(loc => loc.id === locationId);
+    if (location && (location.locationSpecificContent || location.contentBlocks.length > 0)) {
+      setExpandedLocationId(expandedLocationId === locationId ? null : locationId);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
@@ -41,10 +93,24 @@ export default function Studio() {
           order you want them to unfold.
         </p>
 
+        {/* Location Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {locations.map((location, index) => (
-            <div key={index} className="p-10 border-2 rounded-2xl bg-white" style={{ borderColor: "rgba(155, 155, 155, 1)" }}>
-              <h3 className="text-4xl font-bold">{location}</h3>
+          {locations.map((location) => (
+            <div
+              key={location.id}
+              onClick={() => toggleLocation(location.id)}
+              onDragOver={handleDragOver}
+              onDrop={() => handleDrop(location.id)}
+              className="cursor-pointer"
+            >
+              <LocationBlock
+                title={location.title}
+                locationSpecificContent={location.locationSpecificContent}
+                contentBlocks={location.contentBlocks}
+                instructions={location.instructions}
+                onInstructionsChange={(value) => handleInstructionsChange(location.id, value)}
+                isExpanded={expandedLocationId === location.id}
+              />
             </div>
           ))}
           <div className="p-10 border-2 border-dashed border-border rounded-2xl">
@@ -52,25 +118,35 @@ export default function Studio() {
           </div>
         </div>
 
+        {/* Location-Specific Content (Blue Border - Draggable) */}
         <div className="flex flex-wrap gap-7 justify-center">
           {locationSpecificContent.map((content, index) => (
             <div
               key={index}
-              className="w-full md:w-[calc(50%-14px)] h-auto p-10 border-2 border-primary-dark rounded-2xl flex items-start self-center"
+              draggable
+              onDragStart={() => handleDragStart(content, 'location')}
+              className="w-full md:w-[calc(50%-14px)] h-auto p-10 border-2 border-primary-dark rounded-2xl flex items-start self-center cursor-move hover:shadow-lg transition-shadow"
             >
               <p className="text-lg h-auto self-stretch">{content}</p>
             </div>
           ))}
         </div>
 
+        {/* Generated Content Blocks (Green Border - Draggable) */}
         <div className="flex flex-wrap gap-5 justify-between">
           {generatedContent.map((content, index) => (
-            <div key={index} className="w-full md:w-[calc(33.333%-14px)] p-10 border-2 border-highlight-primary rounded-2xl">
+            <div
+              key={index}
+              draggable
+              onDragStart={() => handleDragStart(content, 'content')}
+              className="w-full md:w-[calc(33.333%-14px)] p-10 border-2 border-highlight-primary rounded-2xl cursor-move hover:shadow-lg transition-shadow"
+            >
               <p className="text-lg leading-7">{content}</p>
             </div>
           ))}
         </div>
 
+        {/* Action Buttons */}
         <div className="flex justify-between items-center">
           <button className="px-10 py-5 bg-white text-primary-dark font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-gray-50 transition-colors flex items-center gap-5">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
