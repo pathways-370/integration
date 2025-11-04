@@ -25,6 +25,7 @@ export default function Studio() {
   const [draggedContent, setDraggedContent] = useState<{ type: 'location' | 'content'; content: string; sourceLocationId?: string } | null>(null);
   const [usedBlocksSet, setUsedBlocksSet] = useState<Set<string>>(new Set());
   const [newLocationName, setNewLocationName] = useState("");
+  const [dropSucceeded, setDropSucceeded] = useState(false);
 
   const locationSpecificContent = [
     "Beneath the building, the hum of the city pulses, a reminder that everything above is connected to what moves below. The tracks tell stories of workers, travelers, and the invisible rhythms of urban life.",
