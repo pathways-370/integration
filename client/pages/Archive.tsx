@@ -29,6 +29,12 @@ export default function Archive() {
     }
   };
 
+  const handleNext = () => {
+    if (files.length >= 3) {
+      navigate("/categorize", { state: { uploadedFiles: files } });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <Header />
