@@ -54,15 +54,15 @@ export default function Audio() {
                 />
                 <MenuDropdown
                   label="Age"
-                  options={['Child', 'Young Adult', 'Adult', 'Senior']}
+                  options={['Child', 'Teen / Young Adult', 'Adult', 'Older Adult']}
                 />
                 <MenuDropdown
                   label="Tone"
-                  options={['Friendly', 'Professional', 'Casual', 'Authoritative', 'Enthusiastic']}
+                  options={['Calm & Low', 'Neutral & Balanced', 'Bright & Energetic']}
                 />
                 <MenuDropdown
                   label="Accent / Dialect"
-                  options={['American', 'British', 'Australian', 'Canadian', 'Irish', 'Scottish']}
+                  options={['American (General)', 'American (Southern)', 'American (New York)',  'British (RP)', 'British (Northern)', 'Scottish', 'Welsh', 'Australian', 'Canadian', 'Indian English']}
                 />
               </div>
             </div>
@@ -74,11 +74,11 @@ export default function Audio() {
               <div className="flex flex-wrap gap-4">
                 <MenuDropdown
                   label="Audience"
-                  options={['General', 'Families', 'Students', 'Tourists', 'Professionals', 'Art Enthusiasts']}
+                  options={['General', 'Children', 'Students', 'Adults', 'Professionals', 'Tourists']}
                 />
                 <MenuDropdown
                   label="Speaking Style"
-                  options={['Conversational', 'Educational', 'Storytelling', 'Formal', 'Humorous']}
+                  options={['Conversational', 'Educational / Informative', 'Poetic', 'Reflective', 'Humorous', 'Inquisitive', 'Emotional', 'Documentary']}
                 />
                 <TextInputButton
                   label="Extra Notes"
