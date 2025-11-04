@@ -222,6 +222,7 @@ export default function Studio() {
                 onBlockDragStart={handleDragStart}
                 onDelete={() => handleDeleteLocation(location.id)}
                 onRemoveBlock={(content, type) => handleRemoveBlock(location.id, content, type)}
+                onBlockDragEnd={handleDragEnd}
               />
             </div>
           ))}
