@@ -6,6 +6,7 @@ interface UploadedFile {
   id: string;
   name: string;
   selected: boolean;
+  locationSpecific?: boolean;
 }
 
 export default function Categorize() {
@@ -14,7 +15,12 @@ export default function Categorize() {
   const uploadedFiles = (location.state as any)?.uploadedFiles as UploadedFile[] || [];
 
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [locationSpecific, setLocationSpecific] = useState(true);
+  const [fileStates, setFileStates] = useState<Record<string, { locationSpecific: boolean }>>(
+    uploadedFiles.reduce((acc, file) => {
+      acc[file.id] = { locationSpecific: false };
+      return acc;
+    }, {} as Record<string, { locationSpecific: boolean }>)
+  );
   // Backend will provide the list of available tags
   const [allTags, setAllTags] = useState<string[]>([]);
   const [newTagInput, setNewTagInput] = useState("");
@@ -39,6 +45,16 @@ export default function Categorize() {
       }
       setNewTagInput("");
     }
+  };
+
+  const toggleLocationSpecific = (fileId: string) => {
+    setFileStates((prev) => ({
+      ...prev,
+      [fileId]: {
+        ...prev[fileId],
+        locationSpecific: !prev[fileId]?.locationSpecific,
+      },
+    }));
   };
 
   return (
@@ -147,11 +163,11 @@ export default function Categorize() {
               <div className="flex flex-col items-start gap-2.5 rounded-2xl min-w-[200px] justify-start">
                 <h4 className="text-xl font-bold w-full">Location Specific</h4>
                 <button
-                  onClick={() => setLocationSpecific(!locationSpecific)}
+                  onClick={() => toggleLocationSpecific(file.id)}
                   className="w-6 h-6 rounded-sm border border-text-dark flex items-center justify-center"
-                  style={{ backgroundColor: locationSpecific ? '#151314' : 'white' }}
+                  style={{ backgroundColor: fileStates[file.id]?.locationSpecific ? '#151314' : 'white' }}
                 >
-                  {locationSpecific && (
+                  {fileStates[file.id]?.locationSpecific && (
                     <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
                       <path d="M1 5L5 9L13 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
