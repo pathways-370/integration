@@ -101,7 +101,8 @@ export default function Archive() {
                   )}
                   {file.status === 'fail' && (
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <text x="8" y="12" textAnchor="middle" fontSize="14" fontWeight="bold" fill="white">!</text>
+                      <circle cx="8" cy="6" r="1.5" fill="white"/>
+                      <rect x="7" y="9" width="2" height="4" rx="1" fill="white"/>
                     </svg>
                   )}
                 </div>
