@@ -91,12 +91,12 @@ export default function Categorize() {
         <div className="flex flex-col gap-2.5">
           {uploadedFiles.map((file) => (
             <div key={file.id} className="flex items-start gap-5 p-10 border border-border rounded-2xl">
-              <div className="w-1/4 flex flex-col gap-2.5">
+              <div className="w-3/4 flex flex-col gap-2.5">
                 <h3 className="text-xl font-bold">{file.name}</h3>
                 <p className="text-xl">Summary created by AI. Currently a string variable in Figma.</p>
               </div>
 
-              <div className="w-3/4 flex flex-col gap-2.5">
+              <div className="w-1/4 flex flex-col gap-2.5">
                 <h4 className="text-xl font-bold">Category</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedTags.slice(0, 6).map((tag) => {
