@@ -112,9 +112,12 @@ export default function Audio() {
             </div>
             {transcriptOpen && (
               <div className="p-5 bg-gray-50 rounded-lg">
-                <p className="text-lg leading-relaxed">
-                  [Transcript content would appear here when expanded...]
-                </p>
+                <textarea
+                  value={transcriptContent}
+                  onChange={(e) => setTranscriptContent(e.target.value)}
+                  className="w-full min-h-[200px] text-lg leading-relaxed p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary-dark resize-none"
+                  placeholder="Enter transcript content..."
+                />
               </div>
             )}
           </div>
