@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { handleDemo } from "./routes/demo";
-
+import { createWalk, getWalk, updateWalk } from "./routes/walks";
 export function createServer() {
   const app = express();
 
@@ -18,6 +18,8 @@ export function createServer() {
   });
 
   app.get("/api/demo", handleDemo);
-
+app.post("/api/walks/create", createWalk);
+app.get("/api/walks/:walkId", getWalk);
+app.put("/api/walks/:walkId", updateWalk);
   return app;
 }
