@@ -1,11 +1,14 @@
 // server/routes/walks.ts - Section 1: Walk creation
 
-import { RequestHandler } from 'express';
+import { Router, RequestHandler } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { dataStore } from '../data/store';
-import { Walk, CreateWalkRequest, ApiResponse } from '../../shared/types';
-// POST /api/walks/create - Create new walk
-export const createWalk: RequestHandler = (req, res) => {
+import { Walk, CreateWalkRequest, ApiResponse } from '@shared/type';
+
+const router = Router();
+
+// POST /api/walks - Create new walk
+const createWalk: RequestHandler = (req, res) => {
   try {
     const { location, themes, description, duration, customDuration } = req.body as CreateWalkRequest;
 
@@ -21,18 +24,19 @@ export const createWalk: RequestHandler = (req, res) => {
     // Create walk object
     const walk: Walk = {
       id: uuidv4(),
-      location,
+      location: [],
       themes: themes || [],
       description,
       duration: duration || 'medium',
       customDuration,
       developmentalAge: 'adult',
       tone: 'casual',
-      createdAt: new Date()
+      createdAt: new Date(),
+      resource: []         // ✅ Add this
     };
 
     // Save to store
-    dataStore.saveWalk(walk);
+    dataStore.walks.set(walk.id, walk);
 
     const response: ApiResponse<Walk> = {
       success: true,
@@ -49,10 +53,10 @@ export const createWalk: RequestHandler = (req, res) => {
 };
 
 // GET /api/walks/:walkId - Get walk by ID
-export const getWalk: RequestHandler = (req, res) => {
+const getWalk: RequestHandler = (req, res) => {
   try {
     const { walkId } = req.params;
-    const walk = dataStore.getWalk(walkId);
+    const walk = dataStore.walks.get(walkId);
 
     if (!walk) {
       res.status(404).json({
@@ -63,8 +67,13 @@ export const getWalk: RequestHandler = (req, res) => {
     }
 
     // Get resource count
-    const resources = dataStore.getResourcesByWalkId(walkId);
-    const locations = dataStore.getLocationsByWalkId(walkId);
+    const resources = walk.resource
+      .map(id => dataStore.resources.get(id))
+      .filter(r => r !== undefined);
+    
+    const locations = walk.location
+      .map(id => dataStore.locations.get(id))
+      .filter(l => l !== undefined);
 
     res.json({
       success: true,
@@ -83,10 +92,10 @@ export const getWalk: RequestHandler = (req, res) => {
 };
 
 // PUT /api/walks/:walkId - Update walk settings
-export const updateWalk: RequestHandler = (req, res) => {
+const updateWalk: RequestHandler = (req, res) => {
   try {
     const { walkId } = req.params;
-    const walk = dataStore.getWalk(walkId);
+    const walk = dataStore.walks.get(walkId);
 
     if (!walk) {
       res.status(404).json({
@@ -103,7 +112,7 @@ export const updateWalk: RequestHandler = (req, res) => {
     if (tone) walk.tone = tone;
     if (finalScript !== undefined) walk.finalScript = finalScript;
 
-    dataStore.saveWalk(walk);
+    // No need to call saveWalk - we're updating the object in the Map directly
 
     res.json({
       success: true,
@@ -116,3 +125,12 @@ export const updateWalk: RequestHandler = (req, res) => {
     });
   }
 };
+
+// ============================================
+// REGISTER ROUTES
+// ============================================
+router.post('/walks', createWalk);
+router.get('/walks/:walkId', getWalk);
+router.put('/walks/:walkId', updateWalk);
+
+export default router;

@@ -1,11 +1,11 @@
 // server/data/store.ts - In-memory storage (no database)
 
-import { Walk, Resource, Location, Blurb } from '../../shared/types';
+import { Walk, Resource, Location, Blurb } from '../../shared/type';
 class DataStore {
-  private walks = new Map<string, Walk>();
-  private resources = new Map<string, Resource>();
-  private locations = new Map<string, Location>();
-  private blurbs = new Map<string, Blurb>();
+  public walks = new Map<string, Walk>();
+  public resources = new Map<string, Resource>();
+  public locations = new Map<string, Location>();
+  public blurbs = new Map<string, Blurb>();
 
   // Walk methods
   saveWalk(walk: Walk): void {

@@ -1,8 +1,8 @@
-// shared/types.ts - Data structures for your app
+// shared/type.ts - Data structures for your app
 
 export interface Walk {
   id: string;
-  location: string;
+  location: string[];
   themes: string[];
   description: string;
   duration: 'short' | 'medium' | 'long' | 'custom';
@@ -11,6 +11,7 @@ export interface Walk {
   tone: 'casual' | 'formal' | 'enthusiastic';
   finalScript?: string;
   createdAt: Date;
+  resource: string[];
 }
 
 export interface Resource {
@@ -32,8 +33,9 @@ export interface Location {
   walkId: string;
   name: string;
   order: number;
-  blurbIds: string[];
+  blurbs: string[];
   transition?: string;
+  description?: string;
 }
 
 export interface Blurb {
