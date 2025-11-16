@@ -6,6 +6,8 @@ import walkRoutes from './routes/walks';        // ✅ Changed
 import locationRoutes from './routes/locations';
 import blurbRoutes from './routes/blurbs';
 import scriptRoutes from './routes/script';
+import resourceRoutes from './routes/resources';
+import generateRoutes from './routes/generate';
 
 export function createServer() {
   const app = express();
@@ -14,6 +16,9 @@ export function createServer() {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use(cors());
+  app.use('/api', resourceRoutes);
+  app.use('/api', generateRoutes);
+
 
   // Routes
   app.use('/api', walkRoutes);        // ✅ Now works!

@@ -99,6 +99,12 @@ Description: ${walkContext.description}
 Resource:
 ${resource.aiDescription || resource.extractedText?.substring(0, 1500)}
 
+EXAMPLES OF GOOD AUDIO TOUR NARRATION:
+
+Example 1:
+Example 2:
+Example 3:
+
 Requirements:
 - Write ${wordsPerResource} words (approximately)
 - Conversational, engaging tone
