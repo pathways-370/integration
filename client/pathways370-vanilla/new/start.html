@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-B">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathways370</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Basic Setup --- */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Layout --- */
+        .page-wrapper {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden; /* Prevents scrolling */
+        }
+
+        .sidebar {
+            width: 64px; /* Default closed width */
+            background-color: #ECECFB; /* Light lavender background */
+            padding: 14px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            transition: width 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px; /* Space between hamburger and nav icons */
+        }
+
+        /* --- Open state for sidebar --- */
+        .sidebar.open {
+            width: 90px; /* Wider when open */
+        }
+
+        /* --- Wrapper for main content + footer --- */
+        .content-area-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* This is key */
+        }
+
+        .main-content {
+            flex: 1; /* Makes this area grow to fill space */
+            display: flex;
+            flex-direction: column; /* Stacks column-wrapper */
+            justify-content: flex-start; /* MODIFIED: Start content at the top */
+            align-items: center; /* Center horizontally */
+            padding: 0 40px; /* Removed top/bottom padding, added horizontal */
+            box-sizing: border-box;
+            overflow-y: auto; /* Allow THIS section to scroll */
+            transition: justify-content 0.3s ease;
+        }
+        
+        /* --- Wrapper for side-by-side columns --- */
+        .column-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1100px; /* Max width for both columns */
+            gap: 40px;
+            align-items: flex-start; /* MODIFIED: Align columns to the top */
+            justify-content: center; 
+            padding-top: 30px; /* Your requested 30px top padding */
+        }
+
+        .left-column {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .right-column {
+            flex: 2;
+            display: none; /* Hidden by default */
+            align-items: center;
+        }
+        
+        /* --- State 2 display --- */
+        .main-content.step-2 .right-column {
+            display: block;
+        }
+
+        .container { /* This class is now used on the left column */
+            max-width: 550px;
+            width: 100%;
+        }
+
+        /* --- Elements --- */
+        .menu-icon {
+            width: 30px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 10px; /* Added slight margin */
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 4px;
+            background-color: #7F75C1;
+            margin-bottom: 6px;
+            border-radius: 2px;
+            transition: background-color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .menu-icon span:last-child {
+            margin-bottom: 0;
+        }
+
+        .menu-icon:hover span {
+            background-color: #6a4caf;
+        }
+        
+        /* --- 'X' animation for open menu --- */
+        .menu-icon.open span:nth-child(1) {
+            transform: translateY(10px) rotate(45deg);
+        }
+        .menu-icon.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-icon.open span:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* --- Styles for Nav Icons --- */
+        #sidebar-nav {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            gap: 20px; /* Spacing between icons */
+        }
+
+        .sidebar.open #sidebar-nav {
+            display: flex; /* Visible when sidebar is open */
+        }
+
+        .nav-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px; /* Width of the pink box */
+            height: 48px; /* Height of the pink box */
+            border-radius: 12px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-icon.active {
+            background-color: #EE73C8; /* Pink background */
+        }
+
+        .nav-icon.active svg {
+            fill: #FFFFFF; /* White icon color */
+        }
+
+        .nav-icon:not(.active) svg {
+            fill: #E35FB3;
+        }
+
+        .nav-icon:not(.active):hover {
+            background-color: rgba(238, 115, 200, 0.1);
+        }
+
+
+        .intro-text {
+            font-size: 1.75rem; /* 18.4px */
+            line-height: 1.6;
+            color: #151314;
+            transition: font-size 0.3s ease; /* Added this transition */
+        }
+
+        /* --- Shrink intro text when step-2 is active --- */
+        .main-content.step-2 .intro-text {
+            font-size: 1.5rem;
+        }
+
+        .intro-text strong {
+            font-weight: 600;
+            color: #151314;
+        }
+
+        h2 {
+            font-size: 2.2rem; /* 35.2px */
+            color: #5B3F9C; /* Purple color for heading */
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* --- Form Elements --- */
+        .location-form {
+            width: 100%;
+        }
+
+        .location-input {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid #d1d1d1;
+            border-radius: 12px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .location-input::placeholder {
+            color: #aaa;
+        }
+
+        .location-input:focus {
+            outline: none;
+            border-color: #8C6DD7;
+            box-shadow: 0 0 0 3px rgba(140, 109, 215, 0.2);
+        }
+
+        .submit-btn {
+            background-image: linear-gradient(to right, #EE73C8, #E35FB3);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 101, 196, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 101, 196, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 15px rgba(233, 101, 196, 0.3);
+        }
+        
+        /* --- Hide start button in state 2 --- */
+        .main-content.step-2 #start-btn {
+            display: none;
+        }
+
+        /* --- Right Column Styles --- */
+        .form-card {
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+        }
+        
+        .form-card h3 {
+            font-size: 1.5rem;
+            color: #151314;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: #5B3F9C;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .form-card h4 {
+            font-size: 1.2rem;
+            color: #151314;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .styled-textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: 1px solid #d1d1d1;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        
+        .styled-textarea:focus {
+            outline: none;
+            border-color: #8C6DD7;
+            box-shadow: 0 0 0 3px rgba(140, 109, 215, 0.2);
+        }
+
+        .inline-text-input {
+            flex-grow: 1; /* Will take up remaining space in the label */
+            padding: 10px 14px;
+            border: 1px solid #d1d1d1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: 'Outfit', sans-serif;
+            box-sizing: border-box;
+            /* margin-left: 0px; /* Checkbox already has margin-right: 10px */
+        }
+        
+        .inline-text-input:focus {
+            outline: none;
+            border-color: #8C6DD7;
+            box-shadow: 0 0 0 3px rgba(140, 109, 215, 0.2);
+        }
+
+        /* --- Footer Styles --- */
+        .page-footer {
+            display: none; /* Hidden by default */
+            width: 100%;
+            max-width: 1100px; /* Match column wrapper */
+            justify-content: space-between;
+            align-items: center;
+            
+            /* --- Style updates for sticky footer --- */
+            padding: 10px 40px 0 40px; /* Match main content horizontal padding */
+            margin: 0 auto; /* Center the footer */
+            box-sizing: border-box;
+            flex-shrink: 0; /* Prevent footer from shrinking */
+            margin-bottom: 30px; /* Your requested margin */
+        }
+        
+        /* This selector is updated to find .page-footer as a SIBLING */
+        .main-content.step-2 + .page-footer {
+            display: flex;
+        }
+
+        .progress-bar {
+            height: 16px;
+            background: linear-gradient(to right, #7F75C1 0%, #EA67C3 100%);
+            border-radius: 8px;
+        }
+        
+        .next-btn {
+            background-image: linear-gradient(to right, #EE73C8, #E35FB3);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 101, 196, 0.3);
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 101, 196, 0.4);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 1024px) {
+            .column-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .left-column, .right-column {
+                width: 100%;
+                max-width: 600px; /* Single column max width */
+            }
+            .main-content {
+                justify-content: flex-start; /* Align to top */
+                padding: 20px;
+            }
+            .page-footer {
+                 max-width: 600px;
+                 padding: 20px 20px 0 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-wrapper {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 80px;
+                padding: 20px;
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 0;
+            }
+            
+            .sidebar.open {
+                width: 100%;
+            }
+            
+            #sidebar-nav {
+                flex-direction: row;
+                gap: 15px;
+            }
+            
+            .sidebar.open #sidebar-nav {
+                display: flex;
+            }
+            
+            .left-column, .right-column {
+                max-width: 100%;
+            }
+
+            .main-content {
+                padding: 20px;
+                align-items: center;
+                flex-grow: 1;
+            }
+            
+            .container {
+                margin-top: 0;
+            }
+            
+            h2 {
+                font-size: 2.25rem;
+            }
+            
+            .intro-text {
+                font-size: 1rem;
+            }
+            
+            .page-footer {
+                width: 100%;
+                padding: 20px 20px 0 20px;
+            }
+            
+            .next-btn {
+                padding: 14px 35px;
+                font-size: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <!-- Sidebar with Menu Icon --><div class="sidebar" id="sidebar">
+            <div class="menu-icon" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- --- Navigation Icons --- --><nav id="sidebar-nav">
+                <!-- Home (Active) --><a href="#" class="nav-icon active">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/>
+                    </svg>
+                </a>
+                <!-- File --><a href="#" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                </a>
+                <!-- Grid (3x2) --><a href="#" class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="6" cy="10" r="2"/>
+                        <circle cx="12" cy="10" r="2"/>
+                        <circle cx="18" cy="10" r="2"/>
+                        <circle cx="6" cy="14" r="2"/>
+                        <circle cx="12" cy="14" r="2"/>
+                        <circle cx="18" cy="14" r="2"/>
+                    </svg>
+                </a>
+                <!-- Music --><a href="#" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+
+        <!-- This wrapper holds the scrollable content and the sticky footer -->
+        <div class="content-area-wrapper">
+
+            <!-- Main Content Area (This part scrolls) -->
+            <div class="main-content" id="main-content">
+                
+                <div class="column-wrapper">
+                    <!-- Left Column --><div class="left-column">
+                        <p class="intro-text">
+                            <strong>Pathways370</strong> helps you transform places and stories into immersive, shareable audio walks. Whether you're exploring local history, hidden architecture, or a neighborhood's rich culture, bring your surroundings to life through sound and story.
+                        </p>
+
+                        <h2>Where are you going today?</h2>
+
+                        <form class="location-form" id="location-form" onsubmit="return false;">
+                            <input type="text" class="location-input" placeholder="Add the name of your location here.">
+                            <button type="button" class="submit-btn" id="start-btn">START</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Right Column (Hidden by default) --><div class="right-column" id="right-column">
+                        <div class="form-card">
+                            <h3>Select Your Themes</h3>
+                            <p style="margin-top: 0; margin-bottom: 20px; color: #555;">Choose the main themes for your audio walk (select up to 3):</p>
+                            
+                            <div class="theme-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> History
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Architecture
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Food
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Nature
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Memory / Personal Story
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Community Voices
+                                </label>                        
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> <input type="text" class="inline-text-input" placeholder="Other">
+                                </label>
+                                </div>
+                            
+                            <h4>Walk Length</h4>
+                            <textarea class="styled-textarea" placeholder="Type something here..."></textarea>
+                            
+                            <h4>Add a Short Description</h4>
+                            <textarea class="styled-textarea" placeholder="Type something here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- This closes main-content -->
+        
+            <!-- Footer (MOVED) -->
+            <!-- The footer is now a sibling to main-content, inside the new wrapper -->
+            <div class="page-footer" id="page-footer" style="box-shadow: 0 0 20px 10px rgba(255, 255, 255, 1)">
+                <div class="progress-bar" style="width: 10%;"></div> 
+                <button type="button" class="next-btn">NEXT</button>
+            </div>
+        
+        </div> <!-- Closing tag for content-area-wrapper -->
+    </div>
+
+    <!-- --- JavaScript for Toggles --- --><script>
+        // --- Sidebar Toggle ---
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            var sidebar = document.getElementById('sidebar');
+            var menuIcon = document.getElementById('menu-toggle');
+            
+            // Toggle the 'open' class on both elements
+            sidebar.classList.toggle('open');
+            menuIcon.classList.toggle('open');
+        });
+        
+        // --- Start Button Click ---
+        document.getElementById('start-btn').addEventListener('click', function() {
+            var mainContent = document.getElementById('main-content');
+            mainContent.classList.add('step-2');
+        });
+    </script>
+
+</body>
+</html>
