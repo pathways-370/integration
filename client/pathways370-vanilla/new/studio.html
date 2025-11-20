@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-B">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathways370 - Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Basic Setup --- */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-image: url('pathways-background.png'); /* Replace 'your-image.jpg' with the path to your image */
+            background-repeat: no-repeat; /* Prevents the image from repeating */
+            background-size: cover; /* Scales the image to cover the entire background */
+            background-position: center; /* Centers the image */
+            background-attachment: fixed; /* Makes the background image fixed relative to the viewport */
+            height: 150vh; /* Example: Ensures there's enough content to scroll and see the effect */
+        }
+
+        /* --- Layout --- */
+        .page-wrapper {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden; /* Prevents scrolling */
+        }
+
+        .sidebar {
+            width: 64px; /* Default closed width */
+            background-color: #ECECFB; /* Light lavender background */
+            padding: 14px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            transition: width 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px; /* Space between hamburger and nav icons */
+        }
+
+        /* --- Open state for sidebar --- */
+        .sidebar.open {
+            width: 90px; /* Wider when open */
+        }
+
+        /* --- Wrapper for main content + footer --- */
+        .content-area-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* This is key */
+        }
+
+        .main-content {
+            flex: 1; /* Makes this area grow to fill space */
+            display: flex;
+            flex-direction: column; /* Stacks column-wrapper */
+            justify-content: flex-start; /* MODIFIED: Start content at the top */
+            align-items: center; /* Center horizontally */
+            padding: 0 40px; /* Removed top/bottom padding, added horizontal */
+            box-sizing: border-box;
+            overflow-y: auto; /* Allow THIS section to scroll */
+        }
+        
+        /* --- Elements --- */
+        .menu-icon {
+            width: 30px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 10px; /* Added slight margin */
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 4px;
+            background-color: #7F75C1;
+            margin-bottom: 6px;
+            border-radius: 2px;
+            transition: background-color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .menu-icon span:last-child {
+            margin-bottom: 0;
+        }
+
+        .menu-icon:hover span {
+            background-color: #6a4caf;
+        }
+        
+        /* --- 'X' animation for open menu --- */
+        .menu-icon.open span:nth-child(1) {
+            transform: translateY(10px) rotate(45deg);
+        }
+        .menu-icon.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-icon.open span:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* --- Styles for Nav Icons --- */
+        #sidebar-nav {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            gap: 20px; /* Spacing between icons */
+        }
+
+        .sidebar.open #sidebar-nav {
+            display: flex; /* Visible when sidebar is open */
+        }
+
+        .nav-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px; /* Width of the pink box */
+            height: 48px; /* Height of the pink box */
+            border-radius: 12px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-icon.active {
+            background-color: #EE73C8; /* Pink background */
+        }
+
+        .nav-icon.active svg {
+            fill: #FFFFFF; /* White icon color */
+        }
+
+        .nav-icon:not(.active) svg {
+            fill: #E35FB3;
+        }
+
+        .nav-icon:not(.active):hover {
+            background-color: rgba(238, 115, 200, 0.1);
+        }
+
+        /* --- NEW: Studio Page Styles --- */
+        #studio-page {
+            width: 100%;
+            margin-top: 30px;
+            padding: 30px;
+            box-sizing: border-box;
+            border-radius: 28px;
+            background-color: rgba(186, 181, 219, .1);
+            margin-bottom: 50px; /* Space for footer */
+        }
+        
+        .studio-header h1 {
+            font-size: 2.5rem;
+            color: #151314;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        .filter-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .filter-tags {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        
+        .filter-section span {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 400;
+        }
+        .filter-tags span {
+            font-size: .75rem;
+        }
+        
+        .tag {
+            display: flex;
+            align-items: center;
+            background-color: #FCEFF7;
+            border: 1px solid #EE73C8;
+            color: #D14AAB;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .studio-content {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .studio-left-col {
+            flex: 1;
+            gap: 10px;
+            border-radius: 16px;
+            padding: 20px;
+            align-self: flex-start; /* Makes it not stretch */
+        }
+
+        .studio-left-col .item-list {
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 6px 6px 6px 0;
+        }
+        
+        .studio-right-col {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 36px;
+            gap: 15px;
+        }
+        
+        .studio-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: grab;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .studio-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .ls-content {
+            background-color: #BAB5DB;
+        }
+        
+        .gen-content {
+            background-color: #F1F1FF;
+        }
+        
+        .studio-item .drag-handle {
+            flex-shrink: 0;
+            fill: #5B3F9C;
+            opacity: 0.7;
+        }
+        
+        .studio-item span {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 400;
+        }
+        
+        .location-card {
+            background-color: #F7F5FF;
+            border-radius: 20px;
+            border: 1px solid #ECECFB;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .location-card.open {
+            background-color: #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-color: #E0DAFE;
+        }
+        
+        .location-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .location-card-header h3 {
+            margin: 0;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .location-card-header .info-icon {
+            width: 20px;
+            height: 20px;
+            fill: #7F75C1;
+            margin-left: 10px;
+        }
+        
+        .delete-btn {
+            background-color: #FEF0F0;
+            border: 1px solid #F9C0C0;
+            color: #E53E3E;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: none; /* Hidden by default */
+            transition: all 0.3s ease;
+        }
+        
+        .location-card:hover .delete-btn {
+            display: block; /* Show on hover */
+        }
+        
+        .delete-btn:hover {
+            background-color: #E53E3E;
+            color: #fff;
+        }
+        
+        .location-card-content {
+            max-height: 0; /* Collapsed by default */
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, margin-top 0.4s ease-out;
+        }
+        
+        .location-card.open .location-card-content {
+            max-height: 1000px; /* Expanded */
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .content-block {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .studio-item-sm {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: grab;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .studio-item-sm .drag-handle {
+            flex-shrink: 0;
+            fill: #7F75C1;
+            opacity: 0.7;
+        }
+        
+        .studio-item-sm span {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 400;
+            flex-grow: 1;
+        }
+        
+        .studio-item-sm .delete-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            fill: #7F75C1;
+            cursor: pointer;
+            transition: fill 0.3s ease;
+        }
+
+        .studio-item-sm .delete-icon:hover {
+            fill: #D14AAB;
+        }
+        
+        .location-card-content label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .styled-textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: 1px solid #d1d1d1;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        
+        .styled-textarea:focus {
+            outline: none;
+            border-color: #8C6DD7;
+            box-shadow: 0 0 0 3px rgba(140, 109, 215, 0.2);
+        }
+        
+        .add-location-btn {
+            width: 100%;
+            background-color: #fff;
+            border: 2px dashed #BDB0E5;
+            color: #5B3F9C;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .add-location-btn:hover {
+            background-color: #F7F5FF;
+            border-color: #7F75C1;
+        }
+
+
+        /* --- Footer Styles --- */
+        .page-footer {
+            display: flex; /* Changed from none */
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px 0 40px; 
+            margin: 0 auto; 
+            box-sizing: border-box;
+            flex-shrink: 0; 
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px 10px rgba(255, 255, 255, 1);
+        }
+        
+        /* --- New Progress Bar Container --- */
+        .progress-bar-container {
+            position: relative;
+            flex-grow: 1;
+            margin-right: 40px; /* Space before NEXT button */
+        }
+        
+        .progress-bar {
+            height: 16px;
+            background: linear-gradient(to right, #7F75C1 0%, #EA67C3 100%);
+            border-radius: 8px;
+            width: 35%; /* Hard-coded width */
+            transition: width 0.4s ease;
+        }
+
+        /* --- New Progress Bar Icon --- */
+        .progress-icon {
+            position: absolute;
+            left: 35%; /* Hard-coded position */
+            bottom: 8px; /* Sits on top of the bar */
+            transform: translateX(-50%);
+            transition: left 0.4s ease;
+        }
+
+        .progress-icon svg {
+            width: 36px;
+            height: 36px;
+        }
+        
+        .next-btn {
+            background-image: linear-gradient(to right, #EE73C8, #E35FB3);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 101, 196, 0.3);
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 101, 196, 0.4);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 1024px) {
+            .main-content {
+                justify-content: flex-start; /* Align to top */
+                padding: 20px;
+            }
+            #archive-page {
+                max-width: 600px;
+            }
+            .page-footer {
+                 max-width: 600px;
+                 padding: 20px 20px 0 20px;
+            }
+            
+            .file-item-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .file-item-card .categories-col,
+            .file-item-card .location-col,
+            .file-item-card .delete-col {
+                flex-basis: auto;
+                width: 100%;
+            }
+            .file-item-card .delete-col {
+                align-items: flex-end;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-wrapper {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 80px;
+                padding: 20px;
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 0;
+            }
+            
+            .sidebar.open {
+                width: 100%;
+            }
+            
+            #sidebar-nav {
+                flex-direction: row;
+                gap: 15px;
+            }
+            
+            .sidebar.open #sidebar-nav {
+                display: flex;
+            }
+
+            .main-content {
+                padding: 20px;
+                align-items: center;
+                flex-grow: 1;
+            }
+            
+            .page-footer {
+                width: 100%;
+                padding: 20px 20px 0 20px;
+            }
+            
+            .next-btn {
+                padding: 14px 35px;
+                font-size: 1rem;
+            }
+            
+            .file-dropzone-maxsize {
+                position: static;
+                margin-top: 10px;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <!-- Sidebar with Menu Icon --><div class="sidebar" id="sidebar">
+            <div class="menu-icon" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- --- Navigation Icons --- --><nav id="sidebar-nav">
+                <!-- Home --><a id="home-nav-btn" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/>
+                    </svg>
+                </a>
+                <!-- File (Active) --><a id="files-nav-btn" class="nav-icon active">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                </a>
+                <!-- Grid (3x2) --><a id="grid-nav-btn" class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="6" cy="10" r="2"/>
+                        <circle cx="12" cy="10" r="2"/>
+                        <circle cx="18" cy="10" r="2"/>
+                        <circle cx="6" cy="14" r="2"/>
+                        <circle cx="12" cy="14" r="2"/>
+                        <circle cx="18" cy="14" r="2"/>
+                    </svg>
+                </a>
+                <!-- Music --><a id="music-nav-btn" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+
+        <!-- This wrapper holds the scrollable content and the sticky footer -->
+        <div class="content-area-wrapper">
+
+            <!-- Main Content Area (This part scrolls) -->
+            <div class="main-content" id="main-content">
+                
+                <!-- === STUDIO PAGE === -->
+                <div id="studio-page">
+                    <div class="studio-header">
+                        <h1>370 Jay Street</h1>
+                    </div>
+
+                    <div class="studio-content">
+                        <!-- Left Column -->
+                        <div class="studio-left-col">
+                            <div class="filter-section">
+                                <span>Filter by:</span>
+                                <div class="filter-tags">
+                                <span class="tag">Category Tag</span>
+                                <span class="tag">Category Tag</span>
+                                <span class="tag">Category Tag</span>
+                                </div>
+                            </div>
+                            <div class="item-list">
+                            <div class="studio-item ls-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                            <div class="studio-item ls-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                            <div class="studio-item ls-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                            <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                            <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                             <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                             <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                            <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                             <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                             <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                            <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                             <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                             <div class="studio-item gen-content">
+                                <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                <span>Writing things here</span>
+                            </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div class="studio-right-col">
+                            <div class="location-card">
+                                <div class="location-card-header">
+                                    <h3>Location Title</h3>
+                                    <button class="delete-btn">DELETE</button>
+                                </div>
+                                <div class="location-card-content">
+                                    <!-- Content for the first card -->
+                                </div>
+                            </div>
+                            
+                            <div class="location-card">
+                                <div class="location-card-header">
+                                    <h3>Location Title</h3>
+                                    <button class="delete-btn">DELETE</button>
+                                </div>
+                                <div class="location-card-content">
+                                    <!-- Content for the second card -->
+                                </div>
+                            </div>
+
+                            <div class="location-card open"> <!-- This one is open by default -->
+                                <div class="location-card-header">
+                                    <div style="display: flex; align-items: center;">
+                                        <h3>Location Title</h3>
+                                        <svg class="info-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                    </div>
+                                    <button class="delete-btn">DELETE</button>
+                                </div>
+                                <div class="location-card-content">
+                                    <div class="content-block">
+                                    <div class="studio-item-sm ls-content">
+                                        <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                        <span>Writing things here</span>
+                                        <svg class="delete-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+                                    </div>
+                                    <div class="studio-item-sm gen-content">
+                                        <svg class="drag-handle" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></svg>
+                                        <span>Writing things here</span>
+                                        <svg class="delete-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+                                    </div>
+                                    </div>
+
+                                    <label for="instructions">Instructions</label>
+                                    <textarea id="instructions" class="styled-textarea" placeholder="Instructions"></textarea>              
+                                </div>
+                            </div>
+                            
+                            <button class="add-location-btn">+ Add New Location...</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- This closes main-content -->
+        
+            <!-- Footer (Shared by all pages) -->
+            <div class="page-footer">
+                <div class="progress-bar-container">
+                    <div class="progress-bar"></div>
+                    <div class="progress-icon">
+                        <!-- feet svg img -->
+                    </div>
+                </div> 
+                <button type="button" class="next-btn" id="next-btn">NEXT</button>
+            </div>
+        
+        </div> <!-- Closing tag for content-area-wrapper -->
+    </div>
+
+    <!-- --- JavaScript for Toggles --- --><script>
+        // --- Sidebar Toggle ---
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('open');
+            this.classList.toggle('open');
+        });
+        
+    </script>
+
+</body>
+</html>

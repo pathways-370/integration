@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorize - Audio Walk Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="min-h-screen bg-white flex flex-col">
+        <header class="bg-primary-dark px-4 sm:px-10 md:px-20 py-4 sm:py-8 flex flex-col justify-center gap-2.5">
+            <h1 class="text-highlight-text text-2xl sm:text-4xl font-bold">
+                Audio Walk Creator
+            </h1>
+            <nav class="flex items-start gap-4 flex-wrap">
+                <a href="welcome.html" class="px-1 sm:px-2 py-1 sm:py-2 rounded-md font-bold text-sm sm:text-base text-white hover:bg-white/10">Start</a>
+                <a href="archive.html" class="px-1 sm:px-2 py-1 sm:py-2 rounded-md font-bold text-sm sm:text-base text-white hover:bg-white/10">Archive</a>
+                <a href="categorize.html" class="px-1 sm:px-2 py-1 sm:py-2 rounded-md font-bold text-sm sm:text-base bg-white text-primary-dark">Categorize</a>
+                <a href="studio.html" class="px-1 sm:px-2 py-1 sm:py-2 rounded-md font-bold text-sm sm:text-base text-white hover:bg-white/10">Studio</a>
+                <a href="audio.html" class="px-1 sm:px-2 py-1 sm:py-2 rounded-md font-bold text-sm sm:text-base text-white hover:bg-white/10">Audio</a>
+            </nav>
+        </header>
+
+        <main class="px-8 md:px-20 py-12 md:py-20 flex flex-col gap-10">
+            <p class="text-2xl">
+                Let AI suggest some categories for your data, or suggest your own.
+                Then, you can assign them to each document. If the information needs
+                to be tied to a specific location, check the box.
+            </p>
+
+            <div class="flex flex-col gap-2.5">
+                <h2 class="text-4xl font-bold">Categories</h2>
+                <div class="flex flex-wrap gap-2" id="categoriesContainer">
+                    <input
+                        id="newTagInput"
+                        type="text"
+                        placeholder="Add new tag..."
+                        class="px-2 py-2 rounded-md text-base bg-white border border-primary-dark text-primary-dark placeholder:text-primary-dark/60 focus:outline-none focus:ring-2 focus:ring-primary-dark"
+                    />
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5" id="filesList"></div>
+
+            <div class="flex justify-end">
+                <button
+                    id="categorizeNextBtn"
+                    class="px-10 py-5 bg-primary-dark text-text-light font-bold text-2xl rounded-2xl border-2 border-primary-dark hover:bg-primary-dark/90 transition-colors"
+                >
+                    Next
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/control.js" type="module"></script>
+</body>
+</html>
