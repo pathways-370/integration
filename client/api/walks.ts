@@ -440,6 +440,44 @@ export async function pingBackend(): Promise<{ message: string }> {
   return response.json();
 }
 
+// ============================================
+// AUDIO EXPORT ENDPOINTS
+// ============================================
+
+/**
+ * Generate a short audio sample for preview
+ * Used on: Audio Page (before generating full audio)
+ */
+export async function generateAudioSample(walkId: string): Promise<{
+  success: boolean;
+  message: string;
+  audioUrl: string;
+  filePath: string;
+}> {
+  const response = await fetch(`${API_BASE}/walks/${walkId}/export/sample`, {
+    method: 'POST'
+  });
+  return response.json();
+}
+
+/**
+ * Generate the full audio file for download
+ * Used on: Audio Page (final export)
+ */
+export async function generateFullAudio(walkId: string): Promise<{
+  success: boolean;
+  message: string;
+  audioUrl: string;
+  filePath: string;
+  scriptLength: number;
+  estimatedMinutes: number;
+}> {
+  const response = await fetch(`${API_BASE}/walks/${walkId}/export/audio`, {
+    method: 'POST'
+  });
+  return response.json();
+}
+
 /**
  * Get debug info (development only)
  */
