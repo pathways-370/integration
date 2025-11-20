@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import path from 'path';
 import cors from "cors";
 import { handleDemo } from "./routes/demo";
 import walkRoutes from './routes/walks';        // ✅ Changed
@@ -8,6 +9,8 @@ import blurbRoutes from './routes/blurbs';
 import scriptRoutes from './routes/script';
 import resourceRoutes from './routes/resources';
 import generateRoutes from './routes/generate';
+import { generateAudio } from './services/ttsService.ts';
+import exportRoutes from './routes/export';
 
 export function createServer() {
   const app = express();
@@ -34,7 +37,22 @@ export function createServer() {
     res.json({ message: ping });
   });
 
+  //register route
+  app.use('/api', exportRoutes);
+
+  //export route
+  app.use('/exports', express.static(path.join(process.cwd(), 'exports')));
+
+app.get('/api/test-audio', async (_req, res) => {
+  try {
+    const filePath = await generateAudio('Hello, this is a test of the audio system.', 'test-audio');
+    res.json({ success: true, filePath });
+  } catch (error) {
+    res.status(500).json({ success: false, error: String(error) });
+  }
+});
   app.get("/api/demo", handleDemo);
 
+  
   return app;
 }
